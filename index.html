@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Stackly — India's Digital News Technology Platform</title>
+<link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="splash">
+  <img src="logo.png" alt="Stackly" style="height:52px;display:block"/>
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+  <div class="splash-label">INITIALIZING STACKLY...</div>
+</div>
+
+<nav id="navbar">
+  <a class="nav-logo" data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"/></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-nav-login">Login</a>
+    <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="javascript:history.back()" class="mobile-back-btn">← Back</a>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a><a href="team.html">Team</a><a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta">
+    <a href="login.html" class="btn-nav-login" style="flex:1;text-align:center">Login</a>
+    <a href="signup.html" class="btn-nav-signup" style="flex:1;text-align:center">Sign Up</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-main">
+    <div class="hero-badge fade-up"><span class="live-dot"></span>Live Coverage Now</div>
+    <h1 class="hero-title fade-up fade-up-d2">Breaking News,<br/><em>Delivered Instantly</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub fade-up fade-up-d3">Stackly delivers real-time, AI-curated news across politics, business, technology, sports and culture — trusted by 48 million readers every day across India and beyond.</p>
+    <div class="hero-btns fade-up fade-up-d4">
+      <a href="404.html" data-404 class="btn-primary">Explore Services ›</a>
+      <a href="404.html" data-404 class="btn-secondary">Our Story</a>
+    </div>
+    <div class="hero-stats fade-up fade-up-d4">
+      <div><div class="hero-stat-num" data-count="48" data-suffix="M+">0</div><div class="hero-stat-label">Monthly Readers</div></div>
+      <div><div class="hero-stat-num" data-count="120" data-suffix="+">0</div><div class="hero-stat-label">News Channels</div></div>
+      <div><div class="hero-stat-num" data-count="14" data-suffix="">0</div><div class="hero-stat-label">Languages</div></div>
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="hero-side-top">
+      <img src="hero_home.webp" alt="Newsroom"/>
+      <div class="hero-side-top-overlay">
+        <div style="font-family:var(--font-display);font-size:0.65rem;font-weight:700;letter-spacing:0.12em;color:#fff;text-transform:uppercase">LIVE SINCE 2018 · SALEM, TAMIL NADU</div>
+      </div>
+    </div>
+    <div class="hero-side-bottom">
+      <div class="hero-mini">
+        <div class="hero-mini-tag">Business</div>
+        <div class="hero-mini-title">Markets Hit All-Time High as FII Inflows Surge in Q2 2026</div>
+        <div class="hero-mini-meta">2 min read</div>
+      </div>
+      <div class="hero-mini">
+        <div class="hero-mini-tag">Tech</div>
+        <div class="hero-mini-title">India's Startup Ecosystem Surpasses 100 Unicorns Milestone</div>
+        <div class="hero-mini-meta">3 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="news-ticker">
+  <div class="ticker-inner">
+    🔵 Stackly crosses 48 million monthly active readers &nbsp;<span class="ticker-sep">|</span>&nbsp; 📈 AI-powered news curation launches in 3 new Indian languages &nbsp;<span class="ticker-sep">|</span>&nbsp; 🌐 Stackly partners with 12 regional broadcasters in Q2 2026 &nbsp;<span class="ticker-sep">|</span>&nbsp; 📱 Mobile news consumption surges 38% across Tier 2 cities &nbsp;<span class="ticker-sep">|</span>&nbsp; 🔵 Stackly wins Best News Platform at India Digital Summit 2026 &nbsp;<span class="ticker-sep">|</span>&nbsp; 🔵 Stackly crosses 48 million monthly active readers &nbsp;<span class="ticker-sep">|</span>&nbsp; 📈 AI-powered news curation launches in 3 new Indian languages &nbsp;<span class="ticker-sep">|</span>&nbsp; 🌐 Stackly partners with 12 regional broadcasters in Q2 2026 &nbsp;<span class="ticker-sep">|</span>&nbsp; 📱 Mobile news consumption surges 38% across Tier 2 cities
+  </div>
+</div>
+
+<!-- ABOUT STRIP -->
+<section class="section-pad">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-label">Who We Are</div>
+      <h2 class="section-title">Redefining How India<br/><span>Consumes News</span></h2>
+      <p class="section-sub">Founded in 2018 in Salem, Tamil Nadu, Stackly is a technology-first news platform delivering accurate, real-time, and multilingual news to over 48 million readers across India and globally. We combine world-class journalism with cutting-edge AI to serve every Indian reader — regardless of language or location.</p>
+      <div style="margin-top:36px">
+        <div class="value-item">
+          <div class="value-icon">⚡</div>
+          <div><div class="value-title">Real-Time Reporting</div><div class="value-desc">Our AI-powered pipelines ingest, verify, and publish stories within 60 seconds of breaking — faster than any traditional outlet while maintaining editorial standards.</div></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🤖</div>
+          <div><div class="value-title">AI-Curated Feed</div><div class="value-desc">Personalised news feeds powered by deep learning that adapt to your reading habits, preferred topics, and regional interests with every scroll.</div></div>
+        </div>
+        <div class="value-item">
+          <div class="value-icon">🌐</div>
+          <div><div class="value-title">14 Languages</div><div class="value-desc">From Tamil and Hindi to English and Bengali — we break language barriers so every Indian stays informed in the tongue they think in.</div></div>
+        </div>
+      </div>
+      <a href="404.html" data-404 class="btn-secondary mt-3" style="display:inline-flex">Learn More About Us ›</a>
+    </div>
+    <div class="about-img fade-up fade-up-d2">
+      <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?w=420&fm=webp&q=45" alt="Newsroom Operations"/>
+      <div class="about-img-badge">Since 2018 · Salem, Tamil Nadu</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="stats-grid">
+    <div class="stat-item fade-up"><div class="stat-num" data-count="48" data-suffix="M+">0</div><div class="stat-label">Monthly Active Readers</div></div>
+    <div class="stat-item fade-up fade-up-d2"><div class="stat-num" data-count="2400" data-suffix="+">0</div><div class="stat-label">Stories Published Daily</div></div>
+    <div class="stat-item fade-up fade-up-d3"><div class="stat-num" data-count="120" data-suffix="+">0</div><div class="stat-label">Partner News Channels</div></div>
+    <div class="stat-item fade-up fade-up-d4"><div class="stat-num" data-count="14" data-suffix="">0</div><div class="stat-label">Indian Languages</div></div>
+  </div>
+</section>
+
+<!-- SERVICES PREVIEW -->
+<section class="section-pad">
+  <div style="text-align:center;margin-bottom:52px">
+    <div class="section-label" style="justify-content:center">What We Offer</div>
+    <h2 class="section-title fade-up">Our <span>Core Services</span></h2>
+    <p class="section-sub fade-up fade-up-d2" style="margin:0 auto;text-align:center">Cutting-edge digital news solutions trusted by newsrooms, brands, and readers across the country — built by engineers who care about quality journalism.</p>
+  </div>
+  <div class="card-grid-3">
+    <div class="service-card fade-up"><div class="service-icon">📡</div><div class="service-title">Live News Streaming</div><div class="service-desc">24/7 live coverage of breaking news, press conferences, elections, and major events — streamed in Full HD across all devices with sub-second latency and zero buffering.</div></div>
+    <div class="service-card fade-up fade-up-d2"><div class="service-icon">🤖</div><div class="service-title">AI News Curation</div><div class="service-desc">Proprietary machine learning algorithms build personalised news feeds based on your interests, location, reading patterns, and even the time of day you prefer to read.</div></div>
+    <div class="service-card fade-up fade-up-d3"><div class="service-icon">📱</div><div class="service-title">Mobile News App</div><div class="service-desc">iOS and Android apps with offline reading, configurable push notifications, dark mode, text-to-speech, and full accessibility compliance for all users.</div></div>
+    <div class="service-card fade-up"><div class="service-icon">📊</div><div class="service-title">News Analytics</div><div class="service-desc">Deep readership analytics for publishers — track engagement, trending topics, audience demographics, revenue attribution, and content performance in real time.</div></div>
+    <div class="service-card fade-up fade-up-d2"><div class="service-icon">🌐</div><div class="service-title">Multilingual Publishing</div><div class="service-desc">Publish and distribute news simultaneously in 14 Indian languages powered by our proprietary neural translation and localisation engine built for Indian dialects.</div></div>
+    <div class="service-card fade-up fade-up-d3"><div class="service-icon">🛡️</div><div class="service-title">Fact-Check Engine</div><div class="service-desc">AI-powered misinformation detection that flags potentially false claims in real time — before stories are published, protecting readers and editorial integrity simultaneously.</div></div>
+  </div>
+  <div style="text-align:center;margin-top:44px"><a href="404.html" data-404 class="btn-primary">View All Services ›</a></div>
+</section>
+
+<!-- FEATURED NEWS -->
+<section class="section-pad" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div style="text-align:center;margin-bottom:52px">
+    <div class="section-label" style="justify-content:center">Featured Coverage</div>
+    <h2 class="section-title fade-up">Our <span>Latest Stories</span></h2>
+    <p class="section-sub fade-up fade-up-d2" style="margin:0 auto;text-align:center">Handpicked stories from our editorial team — spanning tech, business, politics, sports, and the human stories that define India today.</p>
+  </div>
+  <div class="card-grid-3">
+    <div class="news-card fade-up">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1485841938031-1bf81239b815?w=420&fm=webp&q=45" alt="Technology"/>
+      <div class="news-card-body"><span class="news-tag">Technology</span><div class="news-title">India's AI Boom: How 200 Startups Are Reshaping the Tech Landscape in 2026</div><div class="news-meta">June 3, 2026 · 4 min read</div><div class="news-excerpt">From Chennai to Hyderabad, a new generation of AI-first startups is attracting global capital at a pace unprecedented in Indian tech history.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d2">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=420&fm=webp&q=45" alt="Business"/>
+      <div class="news-card-body"><span class="news-tag">Business</span><div class="news-title">Sensex Breaches 100,000 Mark as Foreign Investment Hits Decade High</div><div class="news-meta">June 2, 2026 · 3 min read</div><div class="news-excerpt">India's benchmark index reaches a historic milestone on the back of strong FII inflows and stellar Q4 corporate earnings across sectors.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d3">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?w=420&fm=webp&q=45" alt="Sports"/>
+      <div class="news-card-body"><span class="news-tag">Sports</span><div class="news-title">India Clinches T20 World Cup: A Complete Breakdown of the Winning Campaign</div><div class="news-meta">June 1, 2026 · 5 min read</div><div class="news-excerpt">An unbeaten run through the tournament, a record-breaking total in the final, and a captain who redefined leadership under pressure.</div></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:44px"><a href="404.html" data-404 class="btn-secondary">View Full Portfolio ›</a></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section-pad">
+  <div style="text-align:center;margin-bottom:52px">
+    <div class="section-label" style="justify-content:center">What People Say</div>
+    <h2 class="section-title fade-up">Trusted by <span>Millions</span></h2>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card fade-up">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">Stackly has completely changed how I consume news. The AI personalisation is uncanny — it knows what I want to read before I do. I've uninstalled every other news app.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">R</div><div><div class="testimonial-name">Rahul Verma</div><div class="testimonial-role">Software Engineer, Bengaluru</div></div></div>
+    </div>
+    <div class="testimonial-card fade-up fade-up-d2">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">As a journalist myself, I'm picky about news platforms. Stackly's editorial standards and fact-checking infrastructure are genuinely world-class. It's the only platform I recommend to readers.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">S</div><div><div class="testimonial-name">Sunita Pillai</div><div class="testimonial-role">Senior Journalist, Chennai</div></div></div>
+    </div>
+    <div class="testimonial-card fade-up fade-up-d3">
+      <div class="testimonial-quote">"</div>
+      <p class="testimonial-text">We integrated Stackly's syndication API into our regional portal and saw a 320% jump in traffic within 60 days. The content quality and delivery speed are unmatched in the market.</p>
+      <div class="testimonial-author"><div class="testimonial-avatar">K</div><div><div class="testimonial-name">Karthik Subramaniam</div><div class="testimonial-role">Digital Publisher, Coimbatore</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY STACKLY -->
+<section class="section-pad" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div style="text-align:center;margin-bottom:52px">
+    <div class="section-label" style="justify-content:center">Why Stackly</div>
+    <h2 class="section-title fade-up">What Makes Us <span>Different</span></h2>
+    <p class="section-sub fade-up fade-up-d2" style="margin:0 auto;text-align:center">Every news platform claims accuracy and speed. We prove it with numbers, systems, and a culture that puts the reader first — not the algorithm.</p>
+  </div>
+  <div class="card-grid-3">
+    <div class="service-card fade-up" style="text-align:center">
+      <div class="service-icon" style="font-size:2.2rem">⚡</div>
+      <div class="service-title">60-Second Publishing</div>
+      <div class="service-desc">From wire to reader in under 60 seconds. Our AI ingestion pipeline verifies, translates, and distributes breaking news faster than any traditional newsroom — without sacrificing accuracy.</div>
+    </div>
+    <div class="service-card fade-up fade-up-d2" style="text-align:center">
+      <div class="service-icon" style="font-size:2.2rem">🔍</div>
+      <div class="service-title">3-Layer Fact Checking</div>
+      <div class="service-desc">Every story passes AI pre-screening, editorial review, and cross-source verification before it reaches a reader. Since launch, StacklyVerify has flagged over 14,000 pieces of misinformation.</div>
+    </div>
+    <div class="service-card fade-up fade-up-d3" style="text-align:center">
+      <div class="service-icon" style="font-size:2.2rem">🌍</div>
+      <div class="service-title">Zero Data Selling</div>
+      <div class="service-desc">We have never and will never sell reader data. Your personalisation profile stays on your device. We earn through journalism — not surveillance. That's a commitment backed by our code, not a press release.</div>
+    </div>
+    <div class="service-card fade-up" style="text-align:center">
+      <div class="service-icon" style="font-size:2.2rem">📍</div>
+      <div class="service-title">Built in Salem, TN</div>
+      <div class="service-desc">We're proof that world-class technology doesn't require a Mumbai or Bengaluru address. Founded in a co-working space in Salem in 2018, we've grown to 120 people and 48 million readers without moving HQ.</div>
+    </div>
+    <div class="service-card fade-up fade-up-d2" style="text-align:center">
+      <div class="service-icon" style="font-size:2.2rem">🗣️</div>
+      <div class="service-title">14 Indian Languages</div>
+      <div class="service-desc">Tamil, Hindi, Telugu, Kannada, Malayalam, Marathi, Bengali, Gujarati, Odia, Punjabi, Assamese, Urdu, Konkani, and English. Every story, every language, simultaneously — not sequentially.</div>
+    </div>
+    <div class="service-card fade-up fade-up-d3" style="text-align:center">
+      <div class="service-icon" style="font-size:2.2rem">🏆</div>
+      <div class="service-title">Press Council Recognised</div>
+      <div class="service-desc">Three consecutive Press Council commendations for editorial integrity. Ranked India's most accurate digital news platform by MediaWatch 2025. Accuracy is a system, not a value statement.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT STRIP -->
+<section class="section-pad">
+  <div class="contact-grid">
+    <div class="fade-up">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Build Something<br/><span>Newsworthy Together</span></h2>
+      <p class="section-sub" style="margin-bottom:36px">Partner with Stackly for advertising, content syndication, press queries, or any collaboration that pushes digital journalism forward.</p>
+      <div class="contact-info-item"><div class="contact-icon">📍</div><div><div class="contact-label">Address</div><div class="contact-value">Chinna Thirupathi, Salem,<br/>Tamil Nadu — 636 202, India</div></div></div>
+      <div class="contact-info-item"><div class="contact-icon">📧</div><div><div class="contact-label">Email</div><div class="contact-value">hello@stackly.in</div></div></div>
+      <div class="contact-info-item"><div class="contact-icon">📞</div><div><div class="contact-label">Phone</div><div class="contact-value">+91 98765 43210</div></div></div>
+      <div class="contact-info-item"><div class="contact-icon">🕐</div><div><div class="contact-label">Working Hours</div><div class="contact-value">Monday – Saturday, 9:00 AM – 6:00 PM IST</div></div></div>
+    </div>
+    <div class="glass-card fade-up fade-up-d2">
+      <form id="contact-form">
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input id="contact-name" class="form-control" type="text" placeholder="Enter your name" data-alpha-only maxlength="16" required/></div>
+          <div class="form-group"><label>Email Address</label><input id="contact-email" class="form-control" type="email" placeholder="you@example.com" required/></div>
+        </div>
+        <div class="form-group"><label>Phone Number</label><input id="contact-phone" class="form-control" type="tel" placeholder="10-digit number" maxlength="10" oninput="this.value=this.value.replace(/[^0-9]/g,'')"/></div>
+        <div class="form-group"><label>Subject</label><input id="contact-subject" class="form-control" type="text" placeholder="How can we help you?"/></div>
+        <div class="form-group"><label>Your Message</label><textarea id="contact-msg" class="form-control" placeholder="Tell us about your enquiry..." rows="4"></textarea></div>
+        <button type="submit" class="btn-primary w-full" style="justify-content:center">Send Message ›</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:40px"/></a>
+      <p>India's most trusted digital news platform. Real-time, multilingual, AI-powered journalism built for the modern reader — from Salem to the world.</p>
+      <div class="footer-socials">
+        <a href="404.html" class="footer-social-btn">f</a>
+        <a href="404.html" class="footer-social-btn">𝕏</a>
+        <a href="404.html" class="footer-social-btn">in</a>
+        <a href="404.html" class="footer-social-btn">▶</a>
+        <a href="404.html" class="footer-social-btn">YT</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Quick Links</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li>
+      <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="team.html">Our Team</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Services</h4><ul>
+      <li><a href="services.html">Live Streaming</a></li><li><a href="services.html">AI Curation</a></li>
+      <li><a href="services.html">Mobile App</a></li><li><a href="services.html">Analytics</a></li>
+      <li><a href="services.html">Multilingual</a></li><li><a href="services.html">Fact-Check</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="about.html">Our Mission</a></li><li><a href="team.html">Leadership</a></li>
+      <li><a href="404.html">Newsroom</a></li><li><a href="404.html">Careers</a></li>
+      <li><a href="404.html">Press Kit</a></li><li><a href="contact.html">Advertise</a></li>
+    </ul></div>
+    <div class="footer-col footer-newsletter"><h4>Newsletter</h4>
+      <p>Get top headlines delivered to your inbox every morning — curated by our editorial team.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="your@email.com"/>
+        <button class="newsletter-btn" data-404>Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Stackly Technologies Pvt. Ltd. All rights reserved. Made with <svg width="13" height="13" viewBox="0 0 24 24" style="display:inline-block;vertical-align:-2px;margin:0 2px" fill="url(#footHeartGrad)"><defs><linearGradient id="footHeartGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1e4a9c"/></linearGradient></defs><path d="M12 21s-6.7-4.3-9.3-8.1C1 10.4 1.4 7 4.1 5.4 6.4 4 9 4.8 10.5 6.8L12 8.6l1.5-1.8C15 4.8 17.6 4 19.9 5.4c2.7 1.6 3.1 5 1.4 7.5C18.7 16.7 12 21 12 21z"/></svg> in Salem, Tamil Nadu.</div>
+    <div class="footer-bottom-links">
+      <a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a><a href="404.html">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<div class="popup-overlay" id="popup-overlay"><div class="popup-box"><div class="popup-icon">⚠️</div><div class="popup-title">Notice</div><p class="popup-desc"></p><button class="popup-close" onclick="closePopup()">Got It</button></div></div>
+<script src="main.js"></script>
+</body></html>

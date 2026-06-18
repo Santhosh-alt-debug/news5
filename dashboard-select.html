@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Select Role | Stackly</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+<div class="auth-bg"><div class="auth-bg-gradient"></div></div>
+
+<div class="dashboard-select-wrap">
+  <a href="index.html" class="auth-logo"><img src="logo.png" alt="Stackly" height="44"></a>
+  <h2>Welcome to Stackly</h2>
+  <p class="auth-sub">Choose how you'd like to continue today</p>
+
+  <div class="role-cards">
+    <div class="role-card" id="roleAdmin">
+      <div class="role-icon">🛡️</div>
+      <h3>Admin</h3>
+      <p>Manage users, content, analytics, and platform settings.</p>
+      <button class="btn btn-primary" onclick="window.location.href='dashboard-admin.html'">Enter Admin Dashboard</button>
+    </div>
+    <div class="role-card" id="roleEditor">
+      <div class="role-icon">✍️</div>
+      <h3>Editor</h3>
+      <p>Write, edit, and publish stories across your assigned verticals.</p>
+      <button class="btn btn-outline" onclick="window.location.href='dashboard-editor.html'">Enter Editor Dashboard</button>
+    </div>
+  </div>
+
+  <p class="auth-switch"><a href="login.html">← Back to login</a></p>
+</div>
+
+<div class="splash-screen" id="splash"><img src="logo.png" alt="Stackly" class="splash-logo"></div>
+<script src="main.js"></script>
+</body>
+</html>

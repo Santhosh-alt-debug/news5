@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Portfolio — Stackly</title><link rel="stylesheet" href="style.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>
+.page-hero-bg, .svc-hero-bg, .team-hero-bg, .ctc-hero-bg { position: relative; }
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: brightness(0.22) saturate(0.7);
+  pointer-events: none;
+}
+.hero-bg-content {
+  position: relative;
+  z-index: 1;
+}}
+</style>
+</head>
+<body>
+<nav id="navbar">
+  <a class="nav-logo" data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"/></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <div class="nav-cta"><a href="login.html" class="btn-nav-login">Login</a><a href="signup.html" class="btn-nav-signup">Sign Up</a></div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="javascript:history.back()" class="mobile-back-btn">← Back</a>
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a><a href="portfolio.html">Portfolio</a><a href="team.html">Team</a><a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta"><a href="login.html" class="btn-nav-login" style="flex:1;text-align:center">Login</a><a href="signup.html" class="btn-nav-signup" style="flex:1;text-align:center">Sign Up</a></div>
+</div>
+
+<section class="page-hero page-hero-bg">
+  <img class="hero-bg-img" src="hero_portfolio.webp" alt="" aria-hidden="true">
+  <div class="svc-hero-inner">
+    <span class="badge">Our Portfolio</span>
+    <h1>Stories That Shaped<br><span class="gradient-text">National Conversations</span></h1>
+    <p>A curated showcase of Stackly's editorial excellence — stories that sparked national conversations, investigations that changed policy, and coverage that kept India informed at its most critical moments.</p>
+  </div>
+</section>
+
+<!-- FEATURED STORY -->
+<section class="section-pad">
+  <div style="margin-bottom:52px">
+    <div class="section-label">Editor's Pick</div>
+    <h2 class="section-title fade-up">The Story That <span>Defined 2026</span></h2>
+  </div>
+  <div class="featured-story-card fade-up">
+    <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=420&fm=webp&q=45" alt="Parliament" class="featured-story-img"/>
+    <div class="featured-story-body">
+      <span class="news-tag" style="align-self:flex-start;margin-bottom:18px">Exclusive Investigation</span>
+      <h3 style="font-family:var(--font-serif);font-size:1.6rem;font-weight:700;line-height:1.3;color:var(--white);margin-bottom:16px">The Data Privacy Bill: What It Means for Every Indian Online</h3>
+      <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.8;margin-bottom:24px">Our six-month investigation into India's landmark data protection legislation — speaking to lawmakers, privacy experts, and ordinary citizens to understand what the bill really means for your digital life. The story sparked a parliamentary debate and over 2 million reads in 48 hours.</p>
+      <div style="display:flex;gap:16px;align-items:center">
+        <span class="news-meta">May 15, 2026 · 12 min read</span>
+        <a href="404.html" class="btn-secondary" style="padding:8px 18px;font-size:0.65rem">Read Story ›</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY COVERAGE -->
+<section class="section-pad" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div style="margin-bottom:44px">
+    <div class="section-label">Technology</div>
+    <h2 class="section-title fade-up">Tech <span>Coverage</span></h2>
+    <p class="section-sub fade-up fade-up-d2">Deep dives into India's booming technology sector — from AI to semiconductors, startups to policy.</p>
+  </div>
+  <div class="card-grid-3">
+    <div class="news-card fade-up">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=380&fm=webp&q=45" alt="AI Tech"/>
+      <div class="news-card-body"><span class="news-tag">Artificial Intelligence</span><div class="news-title">India's AI Boom: How 200 Startups Are Reshaping the Global Tech Landscape</div><div class="news-meta">June 3, 2026 · 4 min read</div><div class="news-excerpt">From Chennai to Hyderabad, a new generation of AI-first startups is attracting record global capital. We speak to 12 founders redefining what Indian tech looks like.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d2">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=380&fm=webp&q=45" alt="Semiconductor"/>
+      <div class="news-card-body"><span class="news-tag">Semiconductors</span><div class="news-title">India's Chip Dream: Inside the ₹76,000 Crore Semiconductor Push in Gujarat</div><div class="news-meta">May 28, 2026 · 6 min read</div><div class="news-excerpt">We go inside the construction of India's first world-class fab facility and meet the engineers who left Silicon Valley to build at home.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d3">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=380&fm=webp&q=45" alt="Cybersecurity"/>
+      <div class="news-card-body"><span class="news-tag">Cybersecurity</span><div class="news-title">The UPI Fraud Epidemic: Why India's Digital Payments Success Has a Dark Side</div><div class="news-meta">May 20, 2026 · 5 min read</div><div class="news-excerpt">As UPI transactions hit ₹18 lakh crore monthly, fraud cases have risen 340%. We investigate the criminal networks exploiting India's payment revolution.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS COVERAGE -->
+<section class="section-pad">
+  <div style="margin-bottom:44px">
+    <div class="section-label">Business & Finance</div>
+    <h2 class="section-title fade-up">Markets & <span>Economy</span></h2>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div class="news-card-wide fade-up">
+      <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?w=320&fm=webp&q=45" alt="Markets"/>
+      <div class="news-card-wide-body"><span class="news-tag">Markets</span><div class="news-title" style="font-family:var(--font-serif);font-size:0.95rem;font-weight:700;line-height:1.45;color:var(--white);margin:8px 0">Sensex at 100,000: The Numbers Behind India's Historic Market Milestone</div><div class="news-meta">June 2, 2026 · 3 min read</div><div class="news-excerpt">India's benchmark index crossed a number that seemed impossible a decade ago. We break down what's driving the rally and what it means for retail investors.</div></div>
+    </div>
+    <div class="news-card-wide fade-up fade-up-d2">
+      <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=320&fm=webp&q=45" alt="GDP"/>
+      <div class="news-card-wide-body"><span class="news-tag">Economy</span><div class="news-title" style="font-family:var(--font-serif);font-size:0.95rem;font-weight:700;line-height:1.45;color:var(--white);margin:8px 0">India Becomes World's 3rd Largest Economy: A Complete Analysis</div><div class="news-meta">May 25, 2026 · 7 min read</div><div class="news-excerpt">GDP at $4.5 trillion puts India ahead of Japan. Our economists explain what this ranking means, what it doesn't, and what comes next.</div></div>
+    </div>
+    <div class="news-card-wide fade-up">
+      <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=320&fm=webp&q=45" alt="Startup"/>
+      <div class="news-card-wide-body"><span class="news-tag">Startups</span><div class="news-title" style="font-family:var(--font-serif);font-size:0.95rem;font-weight:700;line-height:1.45;color:var(--white);margin:8px 0">India's 100th Unicorn: The Startup Economy That the World Is Watching</div><div class="news-meta">May 18, 2026 · 4 min read</div><div class="news-excerpt">A Bengaluru fintech startup becomes India's 100th unicorn. We look at the ecosystem, the founders, and the investors who made it possible.</div></div>
+    </div>
+    <div class="news-card-wide fade-up fade-up-d2">
+      <img src="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?w=320&fm=webp&q=45" alt="EV"/>
+      <div class="news-card-wide-body"><span class="news-tag">Industry</span><div class="news-title" style="font-family:var(--font-serif);font-size:0.95rem;font-weight:700;line-height:1.45;color:var(--white);margin:8px 0">India's EV Revolution: How Pune Became the Electric Vehicle Capital of Asia</div><div class="news-meta">May 10, 2026 · 5 min read</div><div class="news-excerpt">With 14 EV manufacturers now headquartered in Pune, India has quietly become the world's most dynamic electric vehicle market outside China.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SPORTS -->
+<section class="section-pad" style="background:var(--surface);border-top:1px solid var(--border)">
+  <div style="margin-bottom:44px">
+    <div class="section-label">Sports</div>
+    <h2 class="section-title fade-up">Sports <span>Coverage</span></h2>
+    <p class="section-sub fade-up fade-up-d2">From cricket to chess, kabaddi to badminton — India's sporting renaissance covered like no one else does it.</p>
+  </div>
+  <div class="card-grid-3">
+    <div class="news-card fade-up">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1624526267942-ab0ff8a3e972?w=380&fm=webp&q=45" alt="Cricket"/>
+      <div class="news-card-body"><span class="news-tag">Cricket</span><div class="news-title">India Wins T20 World Cup: An Unbeaten Campaign That Rewrote History</div><div class="news-meta">June 1, 2026 · 5 min read</div><div class="news-excerpt">An unbeaten run, a record-breaking total in the final, and a captain who redefined leadership under pressure. Stackly's complete match-by-match World Cup breakdown.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d2">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=380&fm=webp&q=45" alt="Chess"/>
+      <div class="news-card-body"><span class="news-tag">Chess</span><div class="news-title">Pragg at 21: How India's Chess Prodigy Became World Number One</div><div class="news-meta">May 22, 2026 · 4 min read</div><div class="news-excerpt">A conversation with R. Praggnanandhaa on growing up in Chennai, learning from Viswanathan Anand, and what it feels like to be ranked first in the world.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d3">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=380&fm=webp&q=45" alt="Athletics"/>
+      <div class="news-card-body"><span class="news-tag">Athletics</span><div class="news-title">India's Track Revolution: How Neeraj Chopra Inspired a Generation of Javelin Throwers</div><div class="news-meta">May 14, 2026 · 3 min read</div><div class="news-excerpt">Four years after the Tokyo gold, India now has 11 javelin athletes ranked in the world's top 50. We trace the ripple effect of one extraordinary throw.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SCIENCE & ENVIRONMENT -->
+<section class="section-pad">
+  <div style="margin-bottom:44px">
+    <div class="section-label">Science & Environment</div>
+    <h2 class="section-title fade-up">Planet & <span>Discovery</span></h2>
+  </div>
+  <div class="card-grid-3">
+    <div class="news-card fade-up">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1497436072909-60f360e1d4b1?w=380&fm=webp&q=45" alt="Renewable Energy"/>
+      <div class="news-card-body"><span class="news-tag">Energy</span><div class="news-title">India Hits 250 GW Renewable Energy — Two Years Ahead of Schedule</div><div class="news-meta">May 8, 2026 · 3 min read</div><div class="news-excerpt">Solar and wind power now generate 38% of India's electricity. The story of how Rajasthan's desert became Asia's solar powerhouse.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d2">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=380&fm=webp&q=45" alt="Space"/>
+      <div class="news-card-body"><span class="news-tag">Space</span><div class="news-title">Chandrayaan-4 Finds Water Ice on Moon's South Pole: ISRO's Greatest Discovery</div><div class="news-meta">April 30, 2026 · 6 min read</div><div class="news-excerpt">ISRO's fourth lunar mission has confirmed what scientists suspected for decades. We explain the discovery and what it means for the future of human space exploration.</div></div>
+    </div>
+    <div class="news-card fade-up fade-up-d3">
+      <img class="news-card-img" src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?w=380&fm=webp&q=45" alt="Health"/>
+      <div class="news-card-body"><span class="news-tag">Health</span><div class="news-title">India's Dengue Vaccine: ICMR's Breakthrough That Could Protect 300 Million People</div><div class="news-meta">April 22, 2026 · 4 min read</div><div class="news-excerpt">India's Council of Medical Research announces successful Phase 3 trials of a homegrown dengue vaccine — potentially the biggest public health achievement since polio eradication.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand"><a data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:40px"/></a><p>India's most trusted digital news platform. Real-time, multilingual, AI-powered journalism for the modern reader.</p><div class="footer-socials"><a href="404.html" class="footer-social-btn">f</a><a href="404.html" class="footer-social-btn">𝕏</a><a href="404.html" class="footer-social-btn">in</a><a href="404.html" class="footer-social-btn">▶</a><a href="404.html" class="footer-social-btn">YT</a></div></div>
+    <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="team.html">Our Team</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Categories</h4><ul><li><a href="portfolio.html">Technology</a></li><li><a href="portfolio.html">Business</a></li><li><a href="portfolio.html">Sports</a></li><li><a href="portfolio.html">Science</a></li><li><a href="portfolio.html">Politics</a></li><li><a href="portfolio.html">Culture</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Leadership</a></li><li><a href="404.html">Careers</a></li><li><a href="contact.html">Contact</a></li><li><a href="404.html">Press Kit</a></li></ul></div>
+    <div class="footer-col footer-newsletter"><h4>Newsletter</h4><p>Get top headlines delivered to your inbox every morning — curated by our editorial team.</p><div class="newsletter-form"><input class="newsletter-input" type="email" placeholder="your@email.com"/><button class="newsletter-btn">Subscribe</button></div></div>
+  </div>
+  <div class="footer-bottom"><div class="footer-copy">© 2026 Stackly Technologies Pvt. Ltd. All rights reserved.</div><div class="footer-bottom-links"><a href="404.html">Privacy Policy</a><a href="404.html">Terms of Service</a><a href="404.html">Cookie Policy</a></div></div>
+</footer>
+<div class="popup-overlay" id="popup-overlay"><div class="popup-box"><div class="popup-icon">⚠️</div><div class="popup-title">Notice</div><p class="popup-desc"></p><button class="popup-close" onclick="closePopup()">Got It</button></div></div>
+<script src="main.js"></script>
+</body></html>

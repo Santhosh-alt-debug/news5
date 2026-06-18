@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 80" height="44">
+  <defs>
+    <!-- Icon gradients - light cyan top to deep blue bottom -->
+    <linearGradient id="g1" x1="30%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#7dd8f8"/>
+      <stop offset="40%" stop-color="#29a8e0"/>
+      <stop offset="100%" stop-color="#1565c0"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4fc3f7"/>
+      <stop offset="50%" stop-color="#1e88e5"/>
+      <stop offset="100%" stop-color="#0d47a1"/>
+    </linearGradient>
+    <linearGradient id="g3" x1="60%" y1="0%" x2="40%" y2="100%">
+      <stop offset="0%" stop-color="#81d4fa"/>
+      <stop offset="60%" stop-color="#1976d2"/>
+      <stop offset="100%" stop-color="#0a3d7c"/>
+    </linearGradient>
+    <!-- Text gradient - cyan left to dark blue right -->
+    <linearGradient id="tg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#29b6f6"/>
+      <stop offset="35%" stop-color="#1e88e5"/>
+      <stop offset="100%" stop-color="#0d47a1"/>
+    </linearGradient>
+  </defs>
+
+  <!-- S-swirl icon: 3 overlapping fluid ribbon shapes forming an S -->
+  <!-- Top ribbon - curves top-right to middle -->
+  <path d="M 34 8
+             C 44 4, 58 5, 62 14
+             C 66 22, 60 30, 50 32
+             C 42 34, 35 31, 30 26
+             C 25 21, 24 14, 30 10 Z"
+        fill="url(#g1)" opacity="0.95"/>
+
+  <!-- Middle ribbon - the crossing S body -->
+  <path d="M 18 22
+             C 22 14, 32 10, 42 13
+             C 52 16, 58 26, 54 36
+             C 50 45, 40 50, 30 48
+             C 20 46, 14 38, 18 28 Z"
+        fill="url(#g2)" opacity="0.88"/>
+
+  <!-- Bottom ribbon - curves middle-left to bottom -->
+  <path d="M 22 38
+             C 28 32, 40 31, 48 38
+             C 56 44, 56 56, 46 62
+             C 36 68, 22 65, 16 56
+             C 10 48, 14 40, 22 40 Z"
+        fill="url(#g3)" opacity="0.92"/>
+
+  <!-- Inner highlight for depth -->
+  <path d="M 36 18 C 46 16, 54 22, 50 30 C 46 38, 34 40, 26 34 C 20 29, 22 18, 36 18 Z"
+        fill="url(#g1)" opacity="0.45"/>
+
+  <!-- STACKLY wordmark -->
+  <text x="78" y="54"
+        font-family="'Arial Black','Franklin Gothic Heavy','Impact',sans-serif"
+        font-size="38"
+        font-weight="900"
+        fill="url(#tg)"
+        letter-spacing="1">STACKLY</text>
+</svg>

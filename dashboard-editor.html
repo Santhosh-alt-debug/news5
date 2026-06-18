@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor Dashboard | Stackly</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+<aside class="dash-sidebar" id="dashSidebar">
+  <button class="dash-sidebar-close" id="dashSidebarClose" aria-label="Close menu">×</button>
+  <div class="dash-brand"><img src="logo.png" alt="Stackly" height="34"></div>
+  <nav class="dash-nav">
+    <span class="dash-nav-label">My Work</span>
+    <a href="#" class="dash-nav-item active">🏠 My Dashboard</a>
+    <a href="404.html" data-404 class="dash-nav-item">✍️ My Stories</a>
+    <a href="404.html" data-404 class="dash-nav-item">📝 New Draft</a>
+    <a href="404.html" data-404 class="dash-nav-item">📋 Assigned Tasks</a>
+    <span class="dash-nav-label">Tools</span>
+    <a href="404.html" data-404 class="dash-nav-item">🖼️ Media Library</a>
+    <a href="404.html" data-404 class="dash-nav-item">🏷️ Tags & SEO</a>
+    <a href="404.html" data-404 class="dash-nav-item">📊 My Analytics</a>
+    <span class="dash-nav-label">Account</span>
+    <a href="404.html" data-404 class="dash-nav-item">⚙️ Profile Settings</a>
+    <a href="index.html" class="dash-nav-item">🌐 View Site</a>
+  </nav>
+  <div class="dash-logout">
+    <button class="btn btn-outline btn-sm btn-full" data-logout>Sign Out</button>
+  </div>
+</aside>
+
+<div class="dash-main">
+  <header class="dash-topbar">
+    <button class="dash-menu-btn" id="dashMenuBtn">☰</button>
+    <div class="dash-topbar-left">
+      <h1 class="dash-title">Editor Dashboard</h1>
+      <span class="dash-breadcrumb">My Workspace</span>
+    </div>
+    <div class="dash-topbar-right">
+      <button class="btn btn-primary btn-sm" data-404>+ New Draft</button>
+      <div class="dash-avatar" id="dashAvatar">E</div>
+    </div>
+  </header>
+
+  <div class="dash-content">
+    <div class="dash-welcome fade-up">
+      <div>
+        <h2>Hey <span id="dashUserName">Editor</span>, ready to write? ✍️</h2>
+        <p>You have 2 pending assignments and 1 story awaiting approval.</p>
+      </div>
+      <div class="dash-date" id="dashDate"></div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="dash-stats fade-up">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(30,74,156,.2)">📰</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">My Published Stories</span>
+          <span class="dash-stat-val" data-target="47">0</span>
+          <span class="dash-stat-change up">+3 this week</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(56,189,248,.1)">👁️</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Total Story Views</span>
+          <span class="dash-stat-val" data-target="284190">0</span>
+          <span class="dash-stat-change up">+15.3%</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(30,74,156,.2)">💬</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Comments Received</span>
+          <span class="dash-stat-val" data-target="1284">0</span>
+          <span class="dash-stat-change up">+28</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(56,189,248,.1)">🔖</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Bookmarks</span>
+          <span class="dash-stat-val" data-target="3491">0</span>
+          <span class="dash-stat-change up">+124</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS + DRAFTS -->
+    <div class="dash-charts-row fade-up">
+      <div class="dash-table-card">
+        <div class="dash-card-header">
+          <h3>My Assigned Tasks</h3>
+          <button class="btn btn-outline btn-xs" data-404>View All</button>
+        </div>
+        <table class="dash-table">
+          <thead><tr><th>Task</th><th>Vertical</th><th>Deadline</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td>500-word brief: RBI rate hold</td><td>Business</td><td>Today 3PM</td><td><span class="badge-live">High</span></td></tr>
+            <tr><td>Interview transcript edit: Nandan Nilekani</td><td>Technology</td><td>Tomorrow</td><td><span class="badge-review">Medium</span></td></tr>
+            <tr><td>IPL Final preview piece</td><td>Sports</td><td>Fri 10AM</td><td><span class="badge-review">Medium</span></td></tr>
+            <tr><td>Budget 2026 explainer series (Part 3)</td><td>Politics</td><td>Next Mon</td><td><span class="badge-draft">Low</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dash-alerts-card">
+        <div class="dash-card-header"><h3>My Recent Drafts</h3></div>
+        <div class="dash-draft-item">
+          <div>
+            <strong>India-US Trade Deal — What It Means</strong>
+            <span class="dash-draft-meta">Business · Last edited 2h ago</span>
+          </div>
+          <span class="badge-draft">Draft</span>
+        </div>
+        <div class="dash-draft-item">
+          <div>
+            <strong>Zomato's Q4 Results Deep Dive</strong>
+            <span class="dash-draft-meta">Business · Last edited Yesterday</span>
+          </div>
+          <span class="badge-review">Review</span>
+        </div>
+        <div class="dash-draft-item">
+          <div>
+            <strong>AI in Indian Newsrooms 2026</strong>
+            <span class="dash-draft-meta">Technology · Last edited 3 days ago</span>
+          </div>
+          <span class="badge-live">Live</span>
+        </div>
+        <div class="dash-card-header" style="margin-top:1.5rem"><h3>Editorial Feedback</h3></div>
+        <div class="dash-alert info">💬 Rohan K. left a note on your RBI piece</div>
+        <div class="dash-alert success">✅ "AI in Indian Newsrooms" approved and live</div>
+        <div class="dash-alert warn">⚠️ Fact-check flag: verify Nilekani quote source</div>
+      </div>
+    </div>
+
+    <!-- PERFORMANCE -->
+    <div class="dash-table-card fade-up">
+      <div class="dash-card-header">
+        <h3>Top Performing Stories — All Time</h3>
+      </div>
+      <table class="dash-table">
+        <thead><tr><th>Story</th><th>Published</th><th>Views</th><th>Shares</th><th>Bookmarks</th></tr></thead>
+        <tbody>
+          <tr><td>ISRO's Chandrayaan-4 Mission — Full Coverage</td><td>Jan 12, 2026</td><td>1.2M</td><td>84K</td><td>29K</td></tr>
+          <tr><td>India's GDP Hits $4 Trillion — What Next?</td><td>Mar 3, 2026</td><td>840K</td><td>61K</td><td>22K</td></tr>
+          <tr><td>Explained: How UPI 3.0 Changes Payments</td><td>Feb 18, 2026</td><td>680K</td><td>47K</td><td>18K</td></tr>
+          <tr><td>India vs Pakistan T20 WC Semi-Final Preview</td><td>Nov 5, 2025</td><td>540K</td><td>38K</td><td>9K</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="splash-screen" id="splash"><img src="logo.png" alt="Stackly" class="splash-logo"></div>
+<script src="main.js"></script>
+<script>
+  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const user = JSON.parse(sessionStorage.getItem('stackly_user')||'{}');
+  if(user.name) document.getElementById('dashUserName').textContent = user.name;
+  if(user.name) document.getElementById('dashAvatar').textContent = user.name[0].toUpperCase();
+  document.getElementById('dashMenuBtn').addEventListener('click',()=>document.getElementById('dashSidebar').classList.toggle('open'));
+  document.getElementById('dashSidebarClose')?.addEventListener('click',()=>document.getElementById('dashSidebar').classList.remove('open'));
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact | Stackly News</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.ctc-hero{padding-top:calc(var(--nav-h) + 56px);padding-bottom:56px;padding-left:5%;padding-right:5%;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(30,74,156,.08) 0%,transparent 100%)}
+.ctc-hero h1{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.8rem);font-weight:800;color:var(--text-primary);margin:12px 0 12px}
+.ctc-hero p{font-size:.95rem;color:var(--text-secondary);max-width:520px;line-height:1.75}
+
+.ctc-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:56px;align-items:start}
+
+/* form card */
+.ctc-form-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:40px}
+.ctc-form-card h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--text-primary);margin-bottom:6px}
+.ctc-form-card .sub{font-size:.87rem;color:var(--text-secondary);margin-bottom:30px;line-height:1.6}
+.ctc-field{margin-bottom:20px}
+.ctc-field label{display:block;font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary);margin-bottom:7px}
+.ctc-field input,.ctc-field textarea,.ctc-field select{width:100%;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:13px 16px;color:var(--text-primary);font-family:var(--font-body,Inter),sans-serif;font-size:.9rem;outline:none;transition:border-color .2s;box-sizing:border-box}
+.ctc-field input:focus,.ctc-field textarea:focus,.ctc-field select:focus{border-color:var(--blue-400)}
+.ctc-field textarea{resize:vertical;min-height:130px}
+.ctc-field select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238eadd8' fill='none' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.ctc-2col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ctc-submit{background:linear-gradient(135deg,var(--blue-500),var(--blue-400));color:#fff;border:none;border-radius:8px;padding:14px;width:100%;font-family:var(--font-display);font-size:.85rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:opacity .2s;margin-top:4px}
+.ctc-submit:hover{opacity:.87}
+
+/* info side */
+.ctc-info{display:flex;flex-direction:column;gap:14px}
+.ctc-info-block{display:flex;gap:16px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;transition:border-color .2s}
+.ctc-info-block:hover{border-color:var(--blue-400)}
+.ctc-info-icon{font-size:1.5rem;flex-shrink:0;line-height:1;padding-top:2px}
+.ctc-info-block h4{font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:6px}
+.ctc-info-block p{font-size:.82rem;color:var(--text-secondary);line-height:1.8;margin:0}
+.ctc-socials-block{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px}
+.ctc-socials-block h4{font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:14px}
+.ctc-pills{display:flex;flex-wrap:wrap;gap:8px}
+.ctc-pill{background:var(--surface-2);border:1px solid var(--border);color:var(--text-secondary);text-decoration:none;font-size:.78rem;font-weight:600;padding:7px 16px;border-radius:99px;transition:all .2s}
+.ctc-pill:hover{border-color:var(--blue-400);color:var(--sky)}
+
+/* FAQ */
+.ctc-faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ctc-faq-item{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:24px;transition:border-color .2s}
+.ctc-faq-item:hover{border-color:var(--blue-400)}
+.ctc-faq-item h4{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--text-primary);margin-bottom:10px;line-height:1.4}
+.ctc-faq-item p{font-size:.83rem;color:var(--text-secondary);line-height:1.75;margin:0}
+
+@media(max-width:960px){
+  .ctc-layout{grid-template-columns:1fr;gap:32px}
+  .ctc-faq-grid{grid-template-columns:1fr}
+  .ctc-2col{grid-template-columns:1fr}
+}
+</style>
+<style>
+.page-hero-bg, .svc-hero-bg, .team-hero-bg, .ctc-hero-bg { position: relative; }
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: brightness(0.22) saturate(0.7);
+  pointer-events: none;
+}
+.hero-bg-content {
+  position: relative;
+  z-index: 1;
+}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img src="logo.png" alt="Stackly" style="height:52px;display:block">
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+  <div class="splash-label">LOADING STACKLY...</div>
+</div>
+
+<nav id="navbar">
+  <a class="nav-logo" data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-nav-login">Login</a>
+    <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a><a href="team.html">Team</a><a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta">
+    <a href="login.html" class="btn-nav-login" style="flex:1;text-align:center">Login</a>
+    <a href="signup.html" class="btn-nav-signup" style="flex:1;text-align:center">Sign Up</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="ctc-hero">
+  <img class="hero-bg-img" src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&fm=webp&q=40" alt="" aria-hidden="true">
+  <span class="badge">Always Listening</span>
+  <h1>Get in <span class="gradient-text">Touch</span></h1>
+  <p>Story tip, press inquiry, partnership or support — every message goes to a real person. Our editorial team responds within 24 hours on weekdays.</p>
+</section>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+  <div class="container">
+    <div class="ctc-layout">
+
+      <!-- FORM -->
+      <div class="ctc-form-card fade-up">
+        <h3>Send Us a Message</h3>
+        <p class="sub">Fill in the details below and the right team member will get back to you personally.</p>
+
+        <div class="ctc-2col">
+          <div class="ctc-field">
+            <label>First Name</label>
+            <input type="text" id="contactFirst" placeholder="Arjun" data-alpha>
+          </div>
+          <div class="ctc-field">
+            <label>Last Name</label>
+            <input type="text" id="contactLast" placeholder="Mehta" data-alpha>
+          </div>
+        </div>
+
+        <div class="ctc-field">
+          <label>Email Address</label>
+          <input type="email" id="contactEmail" placeholder="arjun@example.com">
+        </div>
+
+        <div class="ctc-field">
+          <label>Topic</label>
+          <select id="contactTopic">
+            <option value="">Select a topic…</option>
+            <option>Story Tip / Press Release</option>
+            <option>Advertising & Partnerships</option>
+            <option>Technical Issue</option>
+            <option>Editorial Feedback</option>
+            <option>Correction Request</option>
+            <option>Careers</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="ctc-field">
+          <label>Message</label>
+          <textarea id="contactMessage" placeholder="Tell us what's on your mind. The more detail you share, the faster we can help."></textarea>
+        </div>
+
+        <button class="ctc-submit" id="contactSubmit">Send Message →</button>
+      </div>
+
+      <!-- INFO -->
+      <div class="ctc-info fade-up">
+
+        <div class="ctc-info-block">
+          <div class="ctc-info-icon">📍</div>
+          <div>
+            <h4>Headquarters</h4>
+            <p>Stackly Technologies Pvt. Ltd.<br>Chinna Thirupathi, Salem<br>Tamil Nadu — 636 202, India</p>
+          </div>
+        </div>
+
+        <div class="ctc-info-block">
+          <div class="ctc-info-icon">📰</div>
+          <div>
+            <h4>Editorial Desk</h4>
+            <p>news@stackly.in<br>+91 98765 43210<br>Mon – Sat, 7:00 AM – 10:00 PM IST</p>
+          </div>
+        </div>
+
+        <div class="ctc-info-block">
+          <div class="ctc-info-icon">📣</div>
+          <div>
+            <h4>Advertising & Partnerships</h4>
+            <p>ads@stackly.in<br>+91 98765 43211<br>Mon – Fri, 9:00 AM – 6:00 PM IST</p>
+          </div>
+        </div>
+
+        <div class="ctc-info-block">
+          <div class="ctc-info-icon">🛠️</div>
+          <div>
+            <h4>Technical Support</h4>
+            <p>support@stackly.in<br>24/7 for Pro & Enterprise subscribers<br>Avg. response: under 2 hours</p>
+          </div>
+        </div>
+
+        <div class="ctc-info-block">
+          <div class="ctc-info-icon">🏢</div>
+          <div>
+            <h4>Bureau Offices</h4>
+            <p>New Delhi · Mumbai · Chennai<br>Hyderabad · Kolkata · Singapore</p>
+          </div>
+        </div>
+
+        <div class="ctc-socials-block">
+          <h4>Follow Our Coverage</h4>
+          <div class="ctc-pills">
+            <a href="404.html" data-404 class="ctc-pill">𝕏 Twitter</a>
+            <a href="404.html" data-404 class="ctc-pill">LinkedIn</a>
+            <a href="404.html" data-404 class="ctc-pill">YouTube</a>
+            <a href="404.html" data-404 class="ctc-pill">Instagram</a>
+            <a href="404.html" data-404 class="ctc-pill">Telegram</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- MAP SECTION -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div style="border-radius:14px;overflow:hidden;border:1px solid var(--border);height:340px;position:relative">
+      <iframe
+        src="https://www.google.com/maps?q=Salem,Tamil+Nadu,India&output=embed"
+        style="width:100%;height:100%;border:0;display:block"
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Stackly HQ — Salem, Tamil Nadu">
+      </iframe>
+      <div style="position:absolute;top:14px;left:14px;background:linear-gradient(135deg,var(--blue-500),var(--blue-400));color:#fff;padding:8px 16px;border-radius:8px;font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.08em;box-shadow:0 4px 14px rgba(0,0,0,.4)">
+        📍 STACKLY HQ · SALEM, TN
+      </div>
+    </div>
+  </div>
+</section>
+<!-- FAQ -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">FAQ</span>
+      <h2>Questions We <span class="gradient-text">Hear Often</span></h2>
+      <p>Can't find what you're looking for? Use the contact form above — we reply within 24 hours.</p>
+    </div>
+    <div class="ctc-faq-grid fade-up">
+      <div class="ctc-faq-item">
+        <h4>How do I submit a story tip?</h4>
+        <p>Use the contact form and select "Story Tip / Press Release". Anonymous tips are accepted. We review every submission daily and protect all sources unconditionally.</p>
+      </div>
+      <div class="ctc-faq-item">
+        <h4>Can I syndicate Stackly content?</h4>
+        <p>Yes. Email syndication@stackly.in with your outlet details and we'll send you our licensing terms within 48 hours. We work with publishers of all sizes.</p>
+      </div>
+      <div class="ctc-faq-item">
+        <h4>How do I request a correction?</h4>
+        <p>Select "Correction Request" in the form. We publish all material corrections prominently and transparently within 48 hours. We never quietly edit stories without noting the change.</p>
+      </div>
+      <div class="ctc-faq-item">
+        <h4>Do you offer internship programmes?</h4>
+        <p>Yes — editorial, engineering, and design internships each semester. Email careers@stackly.in with your portfolio and a note on which team you'd like to join.</p>
+      </div>
+      <div class="ctc-faq-item">
+        <h4>What advertising formats do you support?</h4>
+        <p>Display, native, video pre-roll, sponsored newsletter briefings, and podcast integrations. Contact ads@stackly.in for a full media kit with current rates and audience data.</p>
+      </div>
+      <div class="ctc-faq-item">
+        <h4>Is my editorial submission confidential?</h4>
+        <p>Absolutely. All editorial submissions are kept strictly confidential. We have never shared source information with any third party, and we never will.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"></a>
+      <p>India's most trusted digital news platform. Real-time, multilingual, AI-powered journalism from Salem to the world.</p>
+      <div class="footer-socials">
+        <a href="404.html" data-404 class="footer-social-btn">𝕏</a>
+        <a href="404.html" data-404 class="footer-social-btn">in</a>
+        <a href="404.html" data-404 class="footer-social-btn">▶</a>
+        <a href="404.html" data-404 class="footer-social-btn">YT</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Coverage</h4><ul>
+      <li><a href="404.html" data-404>Business</a></li>
+      <li><a href="404.html" data-404>Technology</a></li>
+      <li><a href="404.html" data-404>Politics</a></li>
+      <li><a href="404.html" data-404>Sports</a></li>
+      <li><a href="404.html" data-404>Culture</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="404.html" data-404>Press Kit</a></li>
+      <li><a href="404.html" data-404>Advertise</a></li>
+      <li><a href="404.html" data-404>Privacy Policy</a></li>
+      <li><a href="404.html" data-404>Terms of Use</a></li>
+    </ul></div>
+    <div class="footer-col footer-newsletter"><h4>Newsletter</h4><p>Get top headlines delivered to your inbox every morning — curated by our editorial team.</p><div class="newsletter-form"><input class="newsletter-input" type="email" placeholder="your@email.com"/><button class="newsletter-btn">Subscribe</button></div></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Stackly Technologies Pvt. Ltd. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="404.html" data-404>Privacy</a><a href="404.html" data-404>Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

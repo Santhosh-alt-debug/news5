@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Dashboard | Stackly</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+<aside class="dash-sidebar" id="dashSidebar">
+  <button class="dash-sidebar-close" id="dashSidebarClose" aria-label="Close menu">×</button>
+  <div class="dash-brand"><img src="logo.png" alt="Stackly" height="32"></div>
+  <div class="dash-user-pill">
+    <div class="dash-avatar dash-avatar-sm">U</div>
+    <div><div class="dash-user-name" style="font-size:.85rem;font-weight:600;color:var(--text-primary)">User</div>
+    <div class="dash-user-role" style="font-size:.72rem;color:var(--sky)">User</div></div>
+  </div>
+  <nav class="dash-nav">
+    <span class="dash-nav-label">My Account</span>
+    <a href="#" class="dash-nav-item active">🏠 My Dashboard</a>
+    <a href="404.html" data-404 class="dash-nav-item">📰 Reading List</a>
+    <a href="404.html" data-404 class="dash-nav-item">🔖 Saved Stories</a>
+    <a href="404.html" data-404 class="dash-nav-item">🔔 Notifications</a>
+    <span class="dash-nav-label">Preferences</span>
+    <a href="404.html" data-404 class="dash-nav-item">🎯 My Topics</a>
+    <a href="404.html" data-404 class="dash-nav-item">🌐 Language</a>
+    <a href="404.html" data-404 class="dash-nav-item">⚙️ Settings</a>
+    <span class="dash-nav-label">Site</span>
+    <a href="index.html" class="dash-nav-item">🌐 Browse Stackly</a>
+  </nav>
+  <div class="dash-logout"><button class="btn-nav-login" style="width:100%;text-align:center;padding:10px;border-radius:6px;cursor:pointer" data-logout>Sign Out</button></div>
+</aside>
+
+<div class="dash-main">
+  <header class="dash-topbar">
+    <button class="dash-menu-btn" id="dashMenuBtn">☰</button>
+    <div class="dash-topbar-left">
+      <h1 class="dash-title">My Dashboard</h1>
+    </div>
+    <div class="dash-topbar-right">
+      <div class="dash-avatar dash-avatar-lg">U</div>
+    </div>
+  </header>
+
+  <div class="dash-content">
+    <!-- WELCOME -->
+    <div class="dash-welcome fade-up">
+      <div>
+        <h2>Welcome back, <span class="dash-user-name gradient-text">User</span> 👋</h2>
+        <p style="color:var(--text-secondary);font-size:.88rem;margin-top:4px">Here's your personalised Stackly digest.</p>
+      </div>
+      <div class="dash-date" id="dashDate"></div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="dash-stats fade-up">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(30,74,156,.2)">📰</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Stories Read</span>
+          <span class="dash-stat-val" data-target="284">0</span>
+          <span class="dash-stat-change up">+12 this week</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(56,189,248,.1)">🔖</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Saved Stories</span>
+          <span class="dash-stat-val" data-target="47">0</span>
+          <span class="dash-stat-change up">+5 new</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(30,74,156,.2)">⏱️</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Reading Time</span>
+          <span class="dash-stat-val">14h 32m</span>
+          <span class="dash-stat-change up">This month</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(56,189,248,.1)">🎯</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Topics Following</span>
+          <span class="dash-stat-val" data-target="8">0</span>
+          <span class="dash-stat-change up">Active feeds</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOR YOU + SAVED -->
+    <div class="dash-charts-row fade-up">
+      <div class="dash-table-card">
+        <div class="dash-card-header">
+          <h3>📡 For You — Top Stories</h3>
+          <a href="404.html" data-404 style="font-size:.75rem;color:var(--sky);text-decoration:none">See all →</a>
+        </div>
+        <table class="dash-table">
+          <thead><tr><th>Story</th><th>Category</th><th>Read time</th></tr></thead>
+          <tbody>
+            <tr><td>RBI holds repo rate — what it means for your EMIs</td><td>Business</td><td>4 min</td></tr>
+            <tr><td>ISRO's Aditya-L2 sends stunning solar flare data</td><td>Science</td><td>3 min</td></tr>
+            <tr><td>India's EV market crosses 2 million units in FY26</td><td>Tech</td><td>5 min</td></tr>
+            <tr><td>IPL 2026 Final — Match Preview & Stats</td><td>Sports</td><td>6 min</td></tr>
+            <tr><td>Budget 2026: What changes for the middle class</td><td>Politics</td><td>7 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dash-alerts-card">
+        <div class="dash-card-header"><h3>🔖 Recently Saved</h3></div>
+        <div class="dash-draft-item">
+          <div><strong>AI in Indian Newsrooms 2026</strong><span class="dash-draft-meta">Technology · Saved 2h ago</span></div>
+        </div>
+        <div class="dash-draft-item">
+          <div><strong>Chandrayaan-4 Full Mission Brief</strong><span class="dash-draft-meta">Science · Saved Yesterday</span></div>
+        </div>
+        <div class="dash-draft-item">
+          <div><strong>Zomato Q4 Results Deep Dive</strong><span class="dash-draft-meta">Business · Saved 3 days ago</span></div>
+        </div>
+        <div class="dash-draft-item">
+          <div><strong>India-US Trade Deal Analysis</strong><span class="dash-draft-meta">World · Saved Last week</span></div>
+        </div>
+        <div class="dash-card-header" style="margin-top:20px"><h3>🔔 Alerts</h3></div>
+        <div class="dash-alert info">📡 3 new stories in "Business" feed</div>
+        <div class="dash-alert success">✅ Weekly digest sent to your email</div>
+        <div class="dash-alert info">🎯 New topic suggested: "Space Tech"</div>
+      </div>
+    </div>
+
+    <!-- READING HISTORY -->
+    <div class="dash-table-card fade-up">
+      <div class="dash-card-header">
+        <h3>🕐 Reading History</h3>
+        <a href="404.html" data-404 style="font-size:.75rem;color:var(--sky);text-decoration:none">Clear history</a>
+      </div>
+      <table class="dash-table">
+        <thead><tr><th>Story</th><th>Category</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>ISRO's Chandrayaan-4 Mission</td><td>Science</td><td>Jun 14</td><td><span class="badge-live">Finished</span></td></tr>
+          <tr><td>India GDP Hits $4 Trillion</td><td>Business</td><td>Jun 13</td><td><span class="badge-live">Finished</span></td></tr>
+          <tr><td>Explained: UPI 3.0 Changes</td><td>Tech</td><td>Jun 12</td><td><span class="badge-review">Halfway</span></td></tr>
+          <tr><td>India vs Aus Test Series Preview</td><td>Sports</td><td>Jun 10</td><td><span class="badge-draft">Saved</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<div id="splash"><img src="logo.png" alt="Stackly" style="height:52px;display:block"><div class="splash-bar-wrap"><div class="splash-bar"></div></div><div class="splash-label">LOADING STACKLY...</div></div>
+<script src="main.js"></script>
+<script>
+  document.getElementById('dashDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('dashMenuBtn').addEventListener('click',()=>document.getElementById('dashSidebar').classList.toggle('open'));
+  document.getElementById('dashSidebarClose')?.addEventListener('click',()=>document.getElementById('dashSidebar').classList.remove('open'));
+  /* init avatar */
+  const u=JSON.parse(sessionStorage.getItem('stackly_user')||'{}');
+  document.querySelectorAll('.dash-avatar').forEach(el=>{if(u.name)el.textContent=u.name[0].toUpperCase();});
+</script>
+</body>
+</html>

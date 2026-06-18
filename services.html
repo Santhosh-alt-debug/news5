@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services — Stackly</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Services-specific styles */
+.svc-hero{padding-top:calc(var(--nav-h) + 60px);padding-bottom:60px;padding-left:5%;padding-right:5%;border-bottom:1px solid var(--border);background:linear-gradient(180deg,rgba(30,74,156,.08) 0%,transparent 100%)}
+.svc-hero-inner{max-width:640px}
+.svc-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3.2rem);font-weight:800;color:var(--text-primary);line-height:1.15;margin:14px 0 16px}
+.svc-hero p{font-size:.98rem;color:var(--text-secondary);line-height:1.8}
+
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.svc-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;transition:border-color .3s,transform .3s}
+.svc-card:hover{border-color:var(--blue-400);transform:translateY(-4px)}
+.svc-icon{font-size:2rem;margin-bottom:14px;display:block}
+.svc-title{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:10px}
+.svc-desc{font-size:.84rem;color:var(--text-secondary);line-height:1.75}
+
+/* Feature rows */
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;margin-bottom:80px}
+.feat-row:last-child{margin-bottom:0}
+.feat-row.rev{direction:rtl}.feat-row.rev>*{direction:ltr}
+.feat-img{border-radius:16px;overflow:hidden;aspect-ratio:16/10;position:relative}
+.feat-img img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.feat-badge{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--sky);margin-bottom:12px;display:block}
+.feat-title{font-family:var(--font-display);font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:800;color:var(--text-primary);margin-bottom:14px;line-height:1.25}
+.feat-desc{font-size:.88rem;color:var(--text-secondary);line-height:1.8;margin-bottom:18px}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.feat-list li{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--text-secondary);line-height:1.55}
+.feat-check{width:18px;height:18px;background:rgba(56,189,248,.12);border:1.5px solid var(--sky);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.52rem;color:var(--sky);flex-shrink:0;margin-top:2px;font-weight:700}
+
+/* Process steps */
+.process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.process-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:28px;position:relative;overflow:hidden}
+.process-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue-500),var(--sky))}
+.process-num{font-family:var(--font-display);font-size:2.8rem;font-weight:900;color:rgba(56,189,248,.12);line-height:1;margin-bottom:10px}
+.process-title{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--text-primary);margin-bottom:8px}
+.process-desc{font-size:.82rem;color:var(--text-secondary);line-height:1.7}
+
+/* Pricing clean */
+.price-section{padding:88px 5%;background:var(--bg)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1160px;margin:0 auto;align-items:stretch}
+.price-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:36px 30px;position:relative;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column;height:100%;box-sizing:border-box}
+.price-card:hover{transform:translateY(-6px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.price-card.pop{border-color:var(--blue-400);background:var(--surface);box-shadow:0 0 0 1px var(--blue-400),0 8px 32px rgba(30,74,156,.18)}
+.price-pop-label{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--blue-500),var(--sky));color:#fff;font-family:var(--font-display);font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 18px;border-radius:99px;white-space:nowrap}
+.price-tier{font-family:var(--font-display);font-size:.68rem;font-weight:800;letter-spacing:.14em;color:var(--sky);text-transform:uppercase;margin-bottom:14px}
+.price-amount{font-family:var(--font-display);font-size:clamp(2.2rem,4vw,3rem);font-weight:900;color:var(--white);line-height:1}
+.price-cycle{font-size:.78rem;color:var(--text-muted);margin:4px 0 24px}
+.price-list{list-style:none;flex:1;margin-bottom:28px}
+.price-list li{display:flex;gap:10px;align-items:flex-start;font-size:.84rem;color:var(--text-secondary);padding:9px 0;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.5}
+.price-list li:last-child{border-bottom:none}
+.price-list .ci{width:17px;height:17px;background:rgba(56,189,248,.12);border:1.5px solid var(--sky);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.5rem;color:var(--sky);flex-shrink:0;margin-top:2px;font-weight:700}
+.price-btn-primary{background:linear-gradient(135deg,var(--blue-500),var(--blue-400));color:#fff;border:none;border-radius:8px;padding:13px;width:100%;font-family:var(--font-display);font-size:.8rem;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:opacity .2s;text-align:center;text-decoration:none;display:block}
+.price-btn-primary:hover{opacity:.87}
+.price-btn-outline{background:transparent;color:var(--text-primary);border:1px solid var(--border);border-radius:8px;padding:13px;width:100%;font-family:var(--font-display);font-size:.8rem;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:border-color .2s,color .2s;text-align:center;text-decoration:none;display:block}
+.price-btn-outline:hover{border-color:var(--blue-400);color:var(--sky)}
+
+@media(max-width:960px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-row{grid-template-columns:1fr;gap:32px}
+  .feat-row.rev{direction:ltr}
+  .process-row{grid-template-columns:repeat(2,1fr)}
+  .price-grid{grid-template-columns:1fr;max-width:480px}
+}
+@media(max-width:640px){
+  .svc-grid{grid-template-columns:1fr}
+  .process-row{grid-template-columns:1fr}
+}
+</style>
+<style>
+.page-hero-bg, .svc-hero-bg, .team-hero-bg, .ctc-hero-bg { position: relative; }
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: brightness(0.22) saturate(0.7);
+  pointer-events: none;
+}
+.hero-bg-content {
+  position: relative;
+  z-index: 1;
+}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img src="logo.png" alt="Stackly" style="height:52px;display:block">
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+  <div class="splash-label">LOADING STACKLY...</div>
+</div>
+
+<nav id="navbar">
+  <a class="nav-logo" data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-nav-login">Login</a>
+    <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a><a href="team.html">Team</a><a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta">
+    <a href="login.html" class="btn-nav-login" style="flex:1;text-align:center">Login</a>
+    <a href="signup.html" class="btn-nav-signup" style="flex:1;text-align:center">Sign Up</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="svc-hero svc-hero-bg">
+  <img class="hero-bg-img" src="hero_services.webp" alt="" aria-hidden="true">
+  <div class="svc-hero-inner">
+    <span class="badge">What We Build</span>
+    <h1>Technology That Powers<br><span class="gradient-text">Modern Newsrooms</span></h1>
+    <p>Nine specialised platforms built at the intersection of journalism and engineering — trusted by 120+ media organisations across India. Each tool solves a problem we faced as journalists ourselves.</p>
+  </div>
+</section>
+
+<!-- CORE SERVICES -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">Core Platforms</span>
+      <h2>Nine Tools. <span class="gradient-text">One Ecosystem.</span></h2>
+      <p>Every service integrates with the others. Add what you need now, expand as you grow — no vendor lock-in, no hidden migration costs.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card fade-up">
+        <span class="svc-icon">📡</span>
+        <div class="svc-title">StacklyLive — Streaming Infrastructure</div>
+        <p class="svc-desc">Sub-second HD streaming with adaptive bitrate, 99.97% uptime SLA, DVR replay, and sign-language overlay. Built for India's network diversity — from 5G to 2G edge.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">🧠</span>
+        <div class="svc-title">StacklyAI — Content Intelligence</div>
+        <p class="svc-desc">Transformer-based NLP personalisation engine trained on 2 billion tokens of Indian language journalism. 14 signals per user, sub-100ms latency, privacy-first on-device profile.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">📱</span>
+        <div class="svc-title">StacklyApp — Mobile Publishing</div>
+        <p class="svc-desc">White-label iOS and Android apps with offline reading, granular notifications, dyslexia fonts, text-to-speech, and full WCAG 2.1 accessibility. Zero config deploys in 48 hours.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">📊</span>
+        <div class="svc-title">StacklyInsights — Audience Analytics</div>
+        <p class="svc-desc">Real-time readership intelligence: engagement heatmaps, headline A/B testing, cohort revenue attribution, and automated weekly insight reports delivered to your inbox every Monday.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">🌐</span>
+        <div class="svc-title">StacklyTranslate — Multilingual Engine</div>
+        <p class="svc-desc">Dialect-aware neural translation in all 14 scheduled Indian languages. Human-quality output trained on journalism corpora — not generic web text. Average turnaround: 4 minutes per article.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">🔔</span>
+        <div class="svc-title">StacklyPulse — Smart Alert System</div>
+        <p class="svc-desc">Topic, region, urgency, and time-of-day controls per reader. Our delivery optimisation reduces notification fatigue by 60% while increasing click-through rates by 38%.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">🔗</span>
+        <div class="svc-title">StacklySync — Content Syndication</div>
+        <p class="svc-desc">Distribute to 120+ partner channels with automated rights management, per-read revenue tracking, and a live dashboard showing every placement and its performance in real time.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">🎙️</span>
+        <div class="svc-title">StacklyAudio — Podcast & TTS</div>
+        <p class="svc-desc">Indian-accent TTS engine that converts articles to natural spoken audio in minutes. Auto-generated daily podcast briefings with custom intro/outro. Supports 8 Indian languages.</p>
+      </div>
+      <div class="svc-card fade-up">
+        <span class="svc-icon">🛡️</span>
+        <div class="svc-title">StacklyVerify — Fact-Check Engine</div>
+        <p class="svc-desc">Cross-references 200+ verified databases, flags misinformation before publication, image reverse-searches visual content, and maintains a public Fact-Check record — fully auditable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURE DEEP DIVES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">Signature Technologies</span>
+      <h2>Three Platforms Worth <span class="gradient-text">Looking Closer At</span></h2>
+      <p>These aren't features — they're full platforms with years of R&D behind each one. Here's what makes them different.</p>
+    </div>
+
+    <div class="feat-row fade-up">
+      <div>
+        <span class="feat-badge">StacklyAI</span>
+        <h3 class="feat-title">Your Personalised Editor — <span class="gradient-text">Not an Algorithm</span></h3>
+        <p class="feat-desc">Most news algorithms optimise for clicks. StacklyAI optimises for understanding. It reads 14 engagement signals per minute — not just what you tap, but how long you linger, what you share, and what you read to the last line.</p>
+        <ul class="feat-list">
+          <li><span class="feat-check">✓</span>Transformer NLP understanding in all 14 supported languages simultaneously</li>
+          <li><span class="feat-check">✓</span>Diversity controls that actively prevent filter bubbles and echo chambers</li>
+          <li><span class="feat-check">✓</span>Fully user-overridable — readers stay in control of their own feed</li>
+          <li><span class="feat-check">✓</span>Privacy-first: personalisation profile never leaves the user's device</li>
+        </ul>
+      </div>
+      <div class="feat-img">
+        <img src="https://images.unsplash.com/photo-1677756119517-756a188d2d94?w=420&fm=webp&q=42" alt="AI Curation Technology">
+      </div>
+    </div>
+
+    <div class="feat-row rev fade-up" style="margin-top:72px">
+      <div>
+        <span class="feat-badge">StacklyLive</span>
+        <h3 class="feat-title">Streaming at <span class="gradient-text">India Scale</span> Without Dropping a Frame</h3>
+        <p class="feat-desc">General election results. Cricket World Cup finals. IPL Super Overs. These are the events that break streaming infrastructure. StacklyLive was engineered for exactly these moments — tested at 40M concurrent viewers without a single buffering event.</p>
+        <ul class="feat-list">
+          <li><span class="feat-check">✓</span>28 CDN Points of Presence across every Indian state</li>
+          <li><span class="feat-check">✓</span>Adaptive bitrate from 240p to 4K based on real-time connection quality</li>
+          <li><span class="feat-check">✓</span>Live sign language overlay and real-time auto-captioning for accessibility</li>
+          <li><span class="feat-check">✓</span>DVR functionality — pause, rewind, and clip live broadcasts mid-stream</li>
+        </ul>
+      </div>
+      <div class="feat-img">
+        <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?w=420&fm=webp&q=42" alt="Live Streaming Studio">
+      </div>
+    </div>
+
+    <div class="feat-row fade-up" style="margin-top:72px">
+      <div>
+        <span class="feat-badge">StacklyVerify</span>
+        <h3 class="feat-title">Misinformation Spreads 6× Faster Than Truth. <span class="gradient-text">We Change That.</span></h3>
+        <p class="feat-desc">StacklyVerify intercepts false claims before they reach readers — cross-referencing 200+ databases, scoring source reputation over 3-year history, and running image reverse-search on every visual submitted for publication.</p>
+        <ul class="feat-list">
+          <li><span class="feat-check">✓</span>Real-time cross-reference against 200+ verified government and institutional sources</li>
+          <li><span class="feat-check">✓</span>Source reputation scoring with rolling 36-month accuracy history</li>
+          <li><span class="feat-check">✓</span>Human-in-the-loop escalation for edge cases requiring editorial judgement</li>
+          <li><span class="feat-check">✓</span>Public Fact-Check database — every verified or debunked claim, openly accessible</li>
+        </ul>
+      </div>
+      <div class="feat-img">
+        <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=420&fm=webp&q=42" alt="Fact Checking Newsroom">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="price-section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">Pricing</span>
+      <h2>Plans That <span class="gradient-text">Scale With You</span></h2>
+      <p>Start free for 14 days on any plan. No credit card needed. Cancel anytime.</p>
+    </div>
+    <div class="price-grid">
+
+      <div class="price-card fade-up">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">₹999</div>
+        <div class="price-cycle">per month · billed annually</div>
+        <ul class="price-list">
+          <li><span class="ci">✓</span>AI news curation (5 topics)</li>
+          <li><span class="ci">✓</span>Mobile app access — iOS & Android</li>
+          <li><span class="ci">✓</span>Push alerts up to 20 per day</li>
+          <li><span class="ci">✓</span>3 Indian language editions</li>
+          <li><span class="ci">✓</span>Basic analytics dashboard</li>
+          <li><span class="ci">✓</span>Email support (48hr response)</li>
+        </ul>
+        <a href="404.html" data-404 class="price-btn-outline">Get Started Free →</a>
+      </div>
+
+      <div class="price-card pop fade-up">
+        <div class="price-pop-label">Most Popular</div>
+        <div class="price-tier">Publisher</div>
+        <div class="price-amount">₹4,999</div>
+        <div class="price-cycle">per month · billed annually</div>
+        <ul class="price-list">
+          <li><span class="ci">✓</span>Everything in Starter</li>
+          <li><span class="ci">✓</span>All 14 Indian language editions</li>
+          <li><span class="ci">✓</span>Live streaming — up to 50 hours/month</li>
+          <li><span class="ci">✓</span>Content syndication to 40 partners</li>
+          <li><span class="ci">✓</span>Advanced analytics + A/B headline testing</li>
+          <li><span class="ci">✓</span>StacklyVerify Fact-Check API access</li>
+          <li><span class="ci">✓</span>Priority support + dedicated account manager</li>
+        </ul>
+        <a href="404.html" data-404 class="price-btn-primary">Start Free Trial →</a>
+      </div>
+
+      <div class="price-card fade-up">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-amount">Custom</div>
+        <div class="price-cycle">contact us for pricing</div>
+        <ul class="price-list">
+          <li><span class="ci">✓</span>Everything in Publisher</li>
+          <li><span class="ci">✓</span>Unlimited live streaming</li>
+          <li><span class="ci">✓</span>Full syndication — 120+ partners</li>
+          <li><span class="ci">✓</span>White-label mobile app</li>
+          <li><span class="ci">✓</span>Dedicated AI model fine-tuning</li>
+          <li><span class="ci">✓</span>On-premise deployment option</li>
+          <li><span class="ci">✓</span>24/7 SLA with dedicated team</li>
+        </ul>
+        <a href="404.html" data-404 class="price-btn-outline">Contact Sales →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">How It Works</span>
+      <h2>From Signup to <span class="gradient-text">Live in 4 Steps</span></h2>
+      <p>Most clients are publishing with Stackly within 48 hours of signing up. Our onboarding team handles everything.</p>
+    </div>
+    <div class="process-row fade-up">
+      <div class="process-card">
+        <div class="process-num">01</div>
+        <div class="process-title">Sign Up & Configure</div>
+        <p class="process-desc">Choose your plan, set your content preferences, language settings, and alert priorities through a guided onboarding flow. Takes under 10 minutes.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">02</div>
+        <div class="process-title">Connect Your Sources</div>
+        <p class="process-desc">Integrate your CMS, RSS feeds, or social channels. Our API accepts content from 40+ platforms. Enterprise clients get a dedicated integration engineer.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">03</div>
+        <div class="process-title">AI Handles the Rest</div>
+        <p class="process-desc">StacklyAI translates, fact-checks, personalises, and distributes your content within 60 seconds of you hitting publish. No manual steps required.</p>
+      </div>
+      <div class="process-card">
+        <div class="process-num">04</div>
+        <div class="process-title">Measure & Grow</div>
+        <p class="process-desc">Your analytics dashboard goes live immediately. Our team reviews performance monthly and delivers data-backed optimisation recommendations every quarter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"></a>
+      <p>India's most trusted digital news platform. Real-time, multilingual, AI-powered journalism from Salem to the world.</p>
+      <div class="footer-socials">
+        <a href="404.html" data-404 class="footer-social-btn">𝕏</a>
+        <a href="404.html" data-404 class="footer-social-btn">in</a>
+        <a href="404.html" data-404 class="footer-social-btn">▶</a>
+        <a href="404.html" data-404 class="footer-social-btn">YT</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Platforms</h4><ul>
+      <li><a href="404.html" data-404>StacklyLive</a></li>
+      <li><a href="404.html" data-404>StacklyAI</a></li>
+      <li><a href="404.html" data-404>StacklyVerify</a></li>
+      <li><a href="404.html" data-404>StacklyInsights</a></li>
+      <li><a href="404.html" data-404>StacklyAudio</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="about.html">About Stackly</a></li>
+      <li><a href="team.html">Leadership</a></li>
+      <li><a href="404.html" data-404>Careers</a></li>
+      <li><a href="404.html" data-404>Press Kit</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col footer-newsletter">
+      <h4>Newsletter</h4>
+      <p>Get top headlines delivered to your inbox every morning — curated by our editorial team.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="your@email.com"/>
+        <button class="newsletter-btn">Subscribe</button>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Stackly Technologies Pvt. Ltd. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="404.html" data-404>Privacy</a><a href="404.html" data-404>Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

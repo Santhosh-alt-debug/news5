@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Dashboard | Stackly</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-page">
+
+<aside class="dash-sidebar" id="dashSidebar">
+  <button class="dash-sidebar-close" id="dashSidebarClose" aria-label="Close menu">×</button>
+  <div class="dash-brand"><img src="logo.png" alt="Stackly" height="32"></div>
+  <div class="dash-user-pill">
+    <div class="dash-avatar dash-avatar-sm">A</div>
+    <div><div class="dash-user-name" style="font-size:.85rem;font-weight:600;color:var(--text-primary)">Admin</div>
+    <div class="dash-user-role" style="font-size:.72rem;color:var(--sky)">Administrator</div></div>
+  </div>
+  <nav class="dash-nav">
+    <span class="dash-nav-label">Main</span>
+    <a href="#" class="dash-nav-item active">📊 Overview</a>
+    <a href="404.html" data-404 class="dash-nav-item">📰 All Stories</a>
+    <a href="404.html" data-404 class="dash-nav-item">👥 Users</a>
+    <a href="404.html" data-404 class="dash-nav-item">📡 Live Feed</a>
+    <span class="dash-nav-label">Content</span>
+    <a href="404.html" data-404 class="dash-nav-item">🗂️ Categories</a>
+    <a href="404.html" data-404 class="dash-nav-item">🖼️ Media Library</a>
+    <a href="404.html" data-404 class="dash-nav-item">🏷️ Tags & SEO</a>
+    <span class="dash-nav-label">Analytics</span>
+    <a href="404.html" data-404 class="dash-nav-item">📈 Traffic</a>
+    <a href="404.html" data-404 class="dash-nav-item">💰 Revenue</a>
+    <span class="dash-nav-label">System</span>
+    <a href="404.html" data-404 class="dash-nav-item">⚙️ Settings</a>
+    <a href="404.html" data-404 class="dash-nav-item">🔐 Permissions</a>
+    <a href="index.html" class="dash-nav-item">🌐 View Site</a>
+  </nav>
+  <div class="dash-logout"><button class="btn-nav-login" style="width:100%;text-align:center;padding:10px;border-radius:6px;cursor:pointer" data-logout>Sign Out</button></div>
+</aside>
+
+<div class="dash-main">
+  <header class="dash-topbar">
+    <button class="dash-menu-btn" id="dashMenuBtn">☰</button>
+    <div class="dash-topbar-left">
+      <h1 class="dash-title">Admin Dashboard</h1>
+      <span class="dash-breadcrumb">Overview</span>
+    </div>
+    <div class="dash-topbar-right">
+      <button class="btn-nav-signup" style="font-size:.75rem;padding:8px 16px;border-radius:6px;cursor:pointer;border:none" data-404>+ New Story</button>
+      <div class="dash-avatar dash-avatar-lg">A</div>
+    </div>
+  </header>
+
+  <div class="dash-content">
+
+    <div class="dash-welcome fade-up">
+      <div>
+        <h2>Good morning, <span class="dash-user-name gradient-text">Admin</span> 🛡️</h2>
+        <p style="color:var(--text-secondary);font-size:.88rem;margin-top:4px">Here's the full Stackly platform overview for today.</p>
+      </div>
+      <div class="dash-date" id="dashDate"></div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="dash-stats fade-up">
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(30,74,156,.2)">📰</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Stories Published</span>
+          <span class="dash-stat-val" data-target="2847">0</span>
+          <span class="dash-stat-change up">+34 today</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(56,189,248,.1)">👥</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Active Users</span>
+          <span class="dash-stat-val" data-target="184932">0</span>
+          <span class="dash-stat-change up">+12.4%</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(30,74,156,.2)">👁️</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Page Views Today</span>
+          <span class="dash-stat-val" data-target="3281094">0</span>
+          <span class="dash-stat-change up">+8.2%</span>
+        </div>
+      </div>
+      <div class="dash-stat-card">
+        <div class="dash-stat-icon" style="background:rgba(56,189,248,.1)">💰</div>
+        <div class="dash-stat-body">
+          <span class="dash-stat-label">Ad Revenue MTD</span>
+          <span class="dash-stat-val">₹48.2L</span>
+          <span class="dash-stat-change up">+21%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHART + CATEGORIES -->
+    <div class="dash-charts-row fade-up">
+      <div class="dash-chart-card">
+        <div class="dash-card-header">
+          <h3>Traffic — Last 7 Days</h3>
+          <button class="btn-nav-login" style="font-size:.72rem;padding:5px 12px;border-radius:6px;cursor:pointer" data-404>Export</button>
+        </div>
+        <div class="dash-chart-bars">
+          <div class="dash-bar-group"><div class="dash-bar" style="height:62%"></div><span>Mon</span></div>
+          <div class="dash-bar-group"><div class="dash-bar" style="height:78%"></div><span>Tue</span></div>
+          <div class="dash-bar-group"><div class="dash-bar" style="height:64%"></div><span>Wed</span></div>
+          <div class="dash-bar-group"><div class="dash-bar" style="height:91%"></div><span>Thu</span></div>
+          <div class="dash-bar-group"><div class="dash-bar" style="height:74%"></div><span>Fri</span></div>
+          <div class="dash-bar-group"><div class="dash-bar active" style="height:100%"></div><span>Sat</span></div>
+          <div class="dash-bar-group"><div class="dash-bar" style="height:54%"></div><span>Sun</span></div>
+        </div>
+      </div>
+      <div class="dash-chart-card">
+        <div class="dash-card-header"><h3>Content by Category</h3></div>
+        <div class="dash-category-list">
+          <div class="dash-cat-row"><span>Business</span><div class="dash-cat-bar"><div style="width:82%"></div></div><span>82%</span></div>
+          <div class="dash-cat-row"><span>Technology</span><div class="dash-cat-bar"><div style="width:74%"></div></div><span>74%</span></div>
+          <div class="dash-cat-row"><span>Politics</span><div class="dash-cat-bar"><div style="width:67%"></div></div><span>67%</span></div>
+          <div class="dash-cat-row"><span>Sports</span><div class="dash-cat-bar"><div style="width:54%"></div></div><span>54%</span></div>
+          <div class="dash-cat-row"><span>Culture</span><div class="dash-cat-bar"><div style="width:39%"></div></div><span>39%</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORIES + ALERTS -->
+    <div class="dash-bottom-row fade-up">
+      <div class="dash-table-card">
+        <div class="dash-card-header">
+          <h3>Recent Stories</h3>
+          <a href="404.html" data-404 style="font-size:.75rem;color:var(--sky);text-decoration:none">View all →</a>
+        </div>
+        <table class="dash-table">
+          <thead><tr><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Views</th></tr></thead>
+          <tbody>
+            <tr><td>RBI holds repo rate at 6.25%</td><td>Priya S.</td><td>Business</td><td><span class="badge-live">Live</span></td><td>94.2K</td></tr>
+            <tr><td>ISRO Aditya-L2 solar data</td><td>Vikram S.</td><td>Science</td><td><span class="badge-live">Live</span></td><td>78.1K</td></tr>
+            <tr><td>IPL 2026 Final preview</td><td>Aakash J.</td><td>Sports</td><td><span class="badge-draft">Draft</span></td><td>—</td></tr>
+            <tr><td>Budget 2026 analysis</td><td>Rohan K.</td><td>Politics</td><td><span class="badge-review">Review</span></td><td>—</td></tr>
+            <tr><td>India EV market hits 2M units</td><td>Meera I.</td><td>Business</td><td><span class="badge-live">Live</span></td><td>52.8K</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="dash-alerts-card">
+        <div class="dash-card-header"><h3>System Alerts</h3></div>
+        <div class="dash-alert info">📡 3 breaking stories in queue</div>
+        <div class="dash-alert warn">⚠️ 2 stories pending editorial review</div>
+        <div class="dash-alert success">✅ CDN cache refreshed — 12:04 PM</div>
+        <div class="dash-alert info">👤 4 new user registrations today</div>
+        <div class="dash-alert success">✅ Newsletter sent — 201,480 subscribers</div>
+        <div class="dash-card-header" style="margin-top:20px"><h3>Top Writers Today</h3></div>
+        <div class="dash-writer-row"><span>Priya Sharma</span><span>6 stories</span></div>
+        <div class="dash-writer-row"><span>Vikram Singh</span><span>4 stories</span></div>
+        <div class="dash-writer-row"><span>Aakash Joshi</span><span>3 stories</span></div>
+        <div class="dash-writer-row"><span>Sneha Reddy</span><span>3 stories</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="splash"><img src="logo.png" alt="Stackly" style="height:52px;display:block"><div class="splash-bar-wrap"><div class="splash-bar"></div></div><div class="splash-label">LOADING STACKLY...</div></div>
+<script src="main.js"></script>
+<script>
+  document.getElementById('dashDate').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  document.getElementById('dashMenuBtn').addEventListener('click',()=>document.getElementById('dashSidebar').classList.toggle('open'));
+  document.getElementById('dashSidebarClose')?.addEventListener('click',()=>document.getElementById('dashSidebar').classList.remove('open'));
+  const u=JSON.parse(sessionStorage.getItem('stackly_user')||'{}');
+  document.querySelectorAll('.dash-avatar').forEach(el=>{if(u.name)el.textContent=u.name[0].toUpperCase();});
+</script>
+</body>
+</html>

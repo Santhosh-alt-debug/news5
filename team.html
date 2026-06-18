@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Team | Stackly News</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TEAM-SPECIFIC STYLES ── */
+.team-hero{padding:calc(var(--nav-h) + 60px) 5% 60px;text-align:center;background:linear-gradient(180deg,rgba(30,74,156,.08) 0%,transparent 100%);border-bottom:1px solid var(--border)}
+.team-hero .badge{margin-bottom:16px}
+.team-hero h1{font-family:var(--font-display);font-size:clamp(2rem,5vw,3rem);font-weight:800;color:var(--text-primary);margin-bottom:14px}
+.team-hero p{font-size:.95rem;color:var(--text-secondary);max-width:540px;margin:0 auto;line-height:1.7}
+
+/* ── LEADERSHIP CARDS ── */
+.leader-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:0}
+.leader-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s;display:flex;flex-direction:column}
+.leader-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.leader-photo{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative}
+.leader-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .4s}
+.leader-card:hover .leader-photo img{transform:scale(1.04)}
+.leader-body{padding:24px;flex:1;display:flex;flex-direction:column}
+.leader-name{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.leader-title{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--sky);margin-bottom:12px}
+.leader-bio{font-size:.83rem;color:var(--text-secondary);line-height:1.7;flex:1;margin-bottom:16px}
+.leader-kpis{display:flex;gap:0;border-top:1px solid var(--border);padding-top:16px;margin-top:auto}
+.leader-kpi{flex:1;text-align:center;border-right:1px solid var(--border);padding:0 8px}
+.leader-kpi:last-child{border-right:none}
+.leader-kpi strong{display:block;font-family:var(--font-display);font-size:1rem;font-weight:800;color:var(--sky);margin-bottom:2px}
+.leader-kpi span{font-size:.68rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* ── DEPARTMENT GRID ── */
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dept-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:transform .3s,border-color .3s}
+.dept-card:hover{transform:translateY(-4px);border-color:var(--blue-400)}
+.dept-photo{width:100%;aspect-ratio:1/1;overflow:hidden}
+.dept-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .4s}
+.dept-card:hover .dept-photo img{transform:scale(1.05)}
+.dept-body{padding:16px}
+.dept-name{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--text-primary);margin-bottom:3px}
+.dept-role{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--sky);margin-bottom:8px;display:block}
+.dept-bio{font-size:.78rem;color:var(--text-secondary);line-height:1.6}
+
+/* ── CULTURE SECTION ── */
+.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.culture-img{border-radius:16px;overflow:hidden;aspect-ratio:16/10}
+.culture-img img{width:100%;height:100%;object-fit:cover;display:block}
+.culture-list{display:flex;flex-direction:column;gap:16px;margin-top:20px}
+.culture-item{display:flex;gap:14px;align-items:flex-start;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:10px}
+.culture-icon{font-size:1.3rem;flex-shrink:0}
+.culture-item h4{font-family:var(--font-display);font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:4px}
+.culture-item p{font-size:.8rem;color:var(--text-secondary);line-height:1.6;margin:0}
+
+/* ── JOBS GRID ── */
+.jobs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.job-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;transition:border-color .3s}
+.job-card:hover{border-color:var(--blue-400)}
+.job-meta{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.job-dept{background:rgba(30,74,156,.2);color:var(--sky);font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:99px;text-transform:uppercase;letter-spacing:.06em}
+.job-type{background:var(--surface-2);color:var(--text-muted);font-size:.68rem;font-weight:600;padding:3px 10px;border-radius:99px}
+.job-card h4{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:var(--text-primary);margin-bottom:6px}
+.job-card p{font-size:.8rem;color:var(--text-secondary);line-height:1.6;margin-bottom:14px}
+.apply-btn{background:transparent;border:1px solid var(--blue-400);color:var(--sky);border-radius:6px;padding:7px 18px;font-family:var(--font-display);font-size:.72rem;font-weight:700;letter-spacing:.06em;cursor:pointer;transition:all .2s}
+.apply-btn:hover{background:var(--blue-400);color:#fff}
+</style>
+<style>
+.page-hero-bg, .svc-hero-bg, .team-hero-bg, .ctc-hero-bg { position: relative; }
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  filter: brightness(0.22) saturate(0.7);
+  pointer-events: none;
+}
+.hero-bg-content {
+  position: relative;
+  z-index: 1;
+}}
+</style>
+</head>
+<body>
+
+<div id="splash">
+  <img src="logo.png" alt="Stackly" style="height:52px;display:block">
+  <div class="splash-bar-wrap"><div class="splash-bar"></div></div>
+  <div class="splash-label">LOADING STACKLY...</div>
+</div>
+
+<nav id="navbar">
+  <a class="nav-logo" data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="login.html" class="btn-nav-login">Login</a>
+    <a href="signup.html" class="btn-nav-signup">Sign Up</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a><a href="about.html">About</a><a href="services.html">Services</a>
+  <a href="portfolio.html">Portfolio</a><a href="team.html">Team</a><a href="contact.html">Contact</a>
+  <div class="mobile-menu-cta">
+    <a href="login.html" class="btn-nav-login" style="flex:1;text-align:center">Login</a>
+    <a href="signup.html" class="btn-nav-signup" style="flex:1;text-align:center">Sign Up</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="team-hero team-hero-bg">
+  <img class="hero-bg-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=640&fm=webp&q=40" alt="" aria-hidden="true">
+  <span class="badge">120+ People Strong</span>
+  <h1>The Minds Behind <span class="gradient-text">Stackly</span></h1>
+  <p>Journalists, engineers, editors, and strategists united by one relentless goal — delivering truth faster than anyone else, without ever cutting corners.</p>
+</section>
+
+<!-- EXECUTIVE LEADERSHIP -->
+<section class="section">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">Executive Leadership</span>
+      <h2>The People Setting <span class="gradient-text">Direction</span></h2>
+      <p>Three co-founders who left comfortable careers to build India's most trusted digital newsroom from a co-working space in Salem.</p>
+    </div>
+    <div class="leader-grid">
+
+      <div class="leader-card fade-up">
+        <div class="leader-photo">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=420&fm=webp&q=42" alt="Arjun Mehta CEO">
+        </div>
+        <div class="leader-body">
+          <div class="leader-name">Arjun Mehta</div>
+          <div class="leader-title">Chief Executive Officer & Co-Founder</div>
+          <p class="leader-bio">18 years spanning NDTV, Bloomberg India, and Reuters. Left a comfortable editorial director role to found Stackly in 2018 with a conviction that speed and accuracy are not opposites. Under his leadership, Stackly reached 48 million readers in under six years.</p>
+          <div class="leader-kpis">
+            <div class="leader-kpi"><strong>18+</strong><span>Yrs Exp</span></div>
+            <div class="leader-kpi"><strong>₹48Cr</strong><span>Raised</span></div>
+            <div class="leader-kpi"><strong>4</strong><span>Awards</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="leader-card fade-up">
+        <div class="leader-photo">
+          <img src="https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=420&fm=webp&q=42" alt="Kavya Nair CTO">
+        </div>
+        <div class="leader-body">
+          <div class="leader-name">Kavya Nair</div>
+          <div class="leader-title">Chief Technology Officer & Co-Founder</div>
+          <p class="leader-bio">Former senior engineer at Google News and Flipboard. Holds 2 patents in distributed content delivery. Built Stackly's real-time infrastructure from scratch — a system that processes 200,000+ stories a day with 99.9% uptime and sub-second latency.</p>
+          <div class="leader-kpis">
+            <div class="leader-kpi"><strong>14+</strong><span>Yrs Tech</span></div>
+            <div class="leader-kpi"><strong>2</strong><span>Patents</span></div>
+            <div class="leader-kpi"><strong>50+</strong><span>Engineers</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="leader-card fade-up">
+        <div class="leader-photo">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=420&fm=webp&q=42" alt="Rohan Kapoor Editor">
+        </div>
+        <div class="leader-body">
+          <div class="leader-name">Rohan Kapoor</div>
+          <div class="leader-title">Editor-in-Chief & Co-Founder</div>
+          <p class="leader-bio">Previously at The Hindu Business Line and Mint. His editorial integrity framework — 3-layer fact-checking, anonymous source protection, zero-tolerance misinformation policy — has earned Stackly three consecutive Press Council commendations.</p>
+          <div class="leader-kpis">
+            <div class="leader-kpi"><strong>3</strong><span>Awards</span></div>
+            <div class="leader-kpi"><strong>12+</strong><span>Yrs Edit</span></div>
+            <div class="leader-kpi"><strong>80+</strong><span>Mentored</span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENT HEADS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">Department Heads</span>
+      <h2>Vertical <span class="gradient-text">Specialists</span></h2>
+      <p>Every coverage area led by someone who has spent a decade or more reporting, building, or leading in that exact field.</p>
+    </div>
+    <div class="dept-grid">
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=320&fm=webp&q=42" alt="Priya Sharma">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Priya Sharma</div>
+          <span class="dept-role">Head, Business & Finance</span>
+          <p class="dept-bio">Ex-Economic Times. 10 years covering RBI policy, startup funding, and equity markets across India.</p>
+        </div>
+      </div>
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=320&fm=webp&q=42" alt="Vikram Singh">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Vikram Singh</div>
+          <span class="dept-role">Head, Technology & Science</span>
+          <p class="dept-bio">Former TechCrunch India. Specialist in AI, semiconductors, and deep tech ecosystems.</p>
+        </div>
+      </div>
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=320&fm=webp&q=42" alt="Aakash Joshi">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Aakash Joshi</div>
+          <span class="dept-role">Head, Sports</span>
+          <p class="dept-bio">3 Olympics, 2 FIFA World Cups, and every IPL season since 2008. 16 years on field.</p>
+        </div>
+      </div>
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=320&fm=webp&q=42" alt="Meera Iyer">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Meera Iyer</div>
+          <span class="dept-role">Head, Culture & Lifestyle</span>
+          <p class="dept-bio">Previously Vogue India and Condé Nast. 8 years in entertainment, arts, and lifestyle journalism.</p>
+        </div>
+      </div>
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=320&fm=webp&q=42" alt="Nikhil Bose">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Nikhil Bose</div>
+          <span class="dept-role">Head, Investigations</span>
+          <p class="dept-bio">Pulitzer-nominated. Led the 2023 Adani Ports data investigation and two state corruption exposés.</p>
+        </div>
+      </div>
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=320&fm=webp&q=42" alt="Ananya Das">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Ananya Das</div>
+          <span class="dept-role">Head, Visual Storytelling</span>
+          <p class="dept-bio">Award-winning documentary photographer. Leads Stackly's video, graphics, and multimedia desk.</p>
+        </div>
+      </div>
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=320&fm=webp&q=42" alt="Rahul Tiwari">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Rahul Tiwari</div>
+          <span class="dept-role">Head, International Desk</span>
+          <p class="dept-bio">Based across London, Singapore, Dubai. 15 years as a foreign correspondent covering Asia-Pacific.</p>
+        </div>
+      </div>
+
+      <div class="dept-card fade-up">
+        <div class="dept-photo">
+          <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=320&fm=webp&q=42" alt="Dev Patel">
+        </div>
+        <div class="dept-body">
+          <div class="dept-name">Dev Patel</div>
+          <span class="dept-role">Head, Politics & Governance</span>
+          <p class="dept-bio">12 years covering Lok Sabha, state assemblies, and policy from the corridors of South Block.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section class="section">
+  <div class="container">
+    <div class="culture-grid fade-up">
+      <div class="culture-img">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=420&fm=webp&q=42" alt="Team culture">
+      </div>
+      <div>
+        <span class="badge">Our Culture</span>
+        <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2rem);font-weight:700;color:var(--text-primary);margin:12px 0 8px">Built on <span class="gradient-text">Trust</span>, Driven by Truth</h2>
+        <p style="font-size:.88rem;color:var(--text-secondary);line-height:1.7;margin-bottom:4px">We don't just report news — we question it, contextualise it, and hold power to account. Culture at Stackly is built on psychological safety, radical transparency, and obsessive accuracy.</p>
+        <div class="culture-list">
+          <div class="culture-item">
+            <div class="culture-icon">📖</div>
+            <div><h4>Weekly News Autopsy</h4><p>Honest post-mortems every Friday — what went right, what needed more rigour, and what we'd do differently.</p></div>
+          </div>
+          <div class="culture-item">
+            <div class="culture-icon">🛡️</div>
+            <div><h4>Ethics Hotline</h4><p>Anonymous ethics reporting with external ombudsman oversight — zero tolerance for pressure on journalists.</p></div>
+          </div>
+          <div class="culture-item">
+            <div class="culture-icon">🎓</div>
+            <div><h4>Quarterly Masterclasses</h4><p>Journalism training, tools workshops, and data reporting clinics led by senior practitioners every quarter.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item fade-up"><span class="stat-num" data-count="120">0</span><span class="stat-label">Team Members</span></div>
+      <div class="stat-item fade-up"><span class="stat-num" data-count="18">0</span><span class="stat-label">Nationalities</span></div>
+      <div class="stat-item fade-up"><span class="stat-num" data-count="6">0</span><span class="stat-label">Bureau Offices</span></div>
+      <div class="stat-item fade-up"><span class="stat-num" data-count="94">0</span><span class="stat-label">% Retention</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- OPEN ROLES -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header fade-up">
+      <span class="badge">Careers</span>
+      <h2>Join the <span class="gradient-text">Stackly</span> Team</h2>
+      <p>We're always looking for exceptional journalists, engineers, and designers who care deeply about the craft.</p>
+    </div>
+    <div class="jobs-grid fade-up">
+      <div class="job-card">
+        <div class="job-meta"><span class="job-dept">Editorial</span><span class="job-type">Full-time · Delhi</span></div>
+        <h4>Senior Political Reporter</h4>
+        <p>Cover Parliament and state governance. Strong source network required. 5+ years experience.</p>
+        <button class="apply-btn" data-404>Apply Now →</button>
+      </div>
+      <div class="job-card">
+        <div class="job-meta"><span class="job-dept">Engineering</span><span class="job-type">Full-time · Remote</span></div>
+        <h4>ML Engineer — Content Ranking</h4>
+        <p>Build algorithms that surface the right story to the right reader at exactly the right moment.</p>
+        <button class="apply-btn" data-404>Apply Now →</button>
+      </div>
+      <div class="job-card">
+        <div class="job-meta"><span class="job-dept">Video</span><span class="job-type">Full-time · Mumbai</span></div>
+        <h4>Video Journalist</h4>
+        <p>Shoot, edit and present short-form news video. Studio base with regular field assignments.</p>
+        <button class="apply-btn" data-404>Apply Now →</button>
+      </div>
+      <div class="job-card">
+        <div class="job-meta"><span class="job-dept">Growth</span><span class="job-type">Contract · Remote</span></div>
+        <h4>Newsletter Growth Strategist</h4>
+        <p>Scale our daily briefing from 200K to 1M subscribers. Data-first, growth-obsessed mindset.</p>
+        <button class="apply-btn" data-404>Apply Now →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a data-logo-click href="index.html"><img src="logo.png" alt="Stackly" style="height:38px"></a>
+      <p>India's most trusted digital news platform — real-time, multilingual, AI-powered journalism from Salem to the world.</p>
+      <div class="footer-socials">
+        <a href="404.html" data-404 class="footer-social-btn">𝕏</a>
+        <a href="404.html" data-404 class="footer-social-btn">in</a>
+        <a href="404.html" data-404 class="footer-social-btn">▶</a>
+        <a href="404.html" data-404 class="footer-social-btn">YT</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Navigate</h4><ul>
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="team.html">Team</a></li><li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Coverage</h4><ul>
+      <li><a href="404.html" data-404>Business</a></li>
+      <li><a href="404.html" data-404>Technology</a></li>
+      <li><a href="404.html" data-404>Politics</a></li>
+      <li><a href="404.html" data-404>Sports</a></li>
+      <li><a href="404.html" data-404>Culture</a></li>
+      <li><a href="404.html" data-404>International</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="404.html" data-404>Press Kit</a></li>
+      <li><a href="404.html" data-404>Advertise</a></li>
+      <li><a href="404.html" data-404>Privacy Policy</a></li>
+      <li><a href="404.html" data-404>Terms of Use</a></li>
+      <li><a href="404.html" data-404>Ethics Policy</a></li>
+    </ul></div>
+    <div class="footer-col footer-newsletter"><h4>Newsletter</h4><p>Get top headlines delivered to your inbox every morning — curated by our editorial team.</p><div class="newsletter-form"><input class="newsletter-input" type="email" placeholder="your@email.com"/><button class="newsletter-btn">Subscribe</button></div></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Stackly Technologies Pvt. Ltd. All rights reserved.</div>
+    <div class="footer-bottom-links">
+      <a href="404.html" data-404>Privacy</a>
+      <a href="404.html" data-404>Terms</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

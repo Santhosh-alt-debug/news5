@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign Up | Stackly News</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+.login-page{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);position:relative;padding:24px}
+.login-page::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 60% at 70% 40%,rgba(30,74,156,.18) 0%,transparent 65%),radial-gradient(ellipse 50% 50% at 20% 70%,rgba(56,189,248,.08) 0%,transparent 55%);pointer-events:none}
+.login-card{position:relative;z-index:1;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:40px;width:100%;max-width:480px;box-shadow:0 24px 80px rgba(0,0,0,.4)}
+.login-logo{display:block;margin:0 auto 28px;text-align:center}
+.login-card h2{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--text-primary);margin-bottom:4px;text-align:center}
+.login-card .auth-sub{text-align:center;margin-bottom:28px;font-size:.86rem;color:var(--text-secondary)}
+.role-toggle{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-top:6px}
+.role-toggle input[type=radio]{display:none}
+.role-opt{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;cursor:pointer;background:var(--surface-2);color:var(--text-secondary);font-family:var(--font-display);font-size:.82rem;font-weight:600;border-right:1px solid var(--border);transition:all .2s}
+.role-opt:last-of-type{border-right:none}
+.role-toggle input[type=radio]:checked+.role-opt{background:linear-gradient(135deg,var(--blue-500),var(--blue-400));color:#fff}
+</style>
+
+<style>
+@media(max-width:480px){
+  .login-card{padding:24px 16px !important;border-radius:12px}
+  .login-card h2{font-size:1.3rem}
+  .role-toggle{font-size:.78rem}
+  .role-opt{padding:9px 8px;gap:5px}
+  .terms-check{font-size:.8rem;line-height:1.5}
+  .terms-check a{word-break:break-word}
+  .checkbox-label{font-size:.82rem}
+  .social-auth{grid-template-columns:1fr !important}
+}
+@media(max-width:375px){
+  .login-page{padding:12px}
+  .login-card{padding:20px 14px !important}
+  .login-card h2{font-size:1.2rem}
+  .auth-sub{font-size:.8rem}
+  .form-group input{padding:11px 12px;font-size:.85rem}
+  .role-opt{padding:8px 6px;font-size:.75rem}
+}
+@media(max-width:320px){
+  .login-card h2{font-size:1.1rem}
+  .role-toggle{grid-template-columns:1fr 1fr}
+  .role-opt{flex-direction:column;gap:2px;padding:8px 4px;font-size:.7rem}
+  .form-group label{font-size:.7rem}
+  .form-group input{font-size:.82rem;padding:10px 10px}
+}
+</style>
+</head>
+<body class="login-page">
+
+<div class="login-card">
+  <a href="index.html" class="login-logo"><img src="logo.png" alt="Stackly" height="40"></a>
+  <h2>Create Your Account</h2>
+  <p class="auth-sub">Join thousands of readers and contributors on Stackly</p>
+
+  <div class="form-group">
+    <label>Full Name</label>
+    <input type="text" id="signupName" placeholder="Your full name" data-alpha>
+  </div>
+  <div class="form-group">
+    <label>Email Address</label>
+    <input type="email" id="signupEmail" placeholder="you@example.com">
+  </div>
+  <div class="form-group">
+    <label>Password</label>
+    <div class="pw-wrap">
+      <input type="password" id="signupPassword" placeholder="Min. 6 characters">
+      <button class="toggle-pw" type="button">👁</button>
+    </div>
+    <div class="pw-strength"><div class="pw-bar" id="pwBar"></div></div>
+  </div>
+
+  <div class="form-group">
+    <label>Account Type</label>
+    <div class="role-toggle">
+      <input type="radio" name="signupRoleR" id="suRoleUser" value="user" checked>
+      <label for="suRoleUser" class="role-opt"><span>👤</span> User</label>
+      <input type="radio" name="signupRoleR" id="suRoleAdmin" value="admin">
+      <label for="suRoleAdmin" class="role-opt"><span>🛡️</span> Admin</label>
+    </div>
+  </div>
+
+  <label class="checkbox-label terms-check" style="margin-bottom:12px;margin-top:4px;align-items:flex-start">
+    <input type="checkbox" id="acceptTerms" style="margin-top:3px;flex-shrink:0">
+    <span>I agree to the <a href="404.html" data-404>Terms of Use</a> and <a href="404.html" data-404>Privacy Policy</a></span>
+  </label>
+  <label class="checkbox-label" style="margin-bottom:20px">
+    <input type="checkbox" id="signupRemember"> Remember me on this device
+  </label>
+
+  <button class="btn-nav-signup" style="width:100%;padding:14px;font-size:.88rem;border-radius:8px;cursor:pointer;border:none;letter-spacing:.06em;font-family:var(--font-display)" id="signupBtn">CREATE ACCOUNT →</button>
+
+  <div class="auth-divider"><span>or sign up with</span></div>
+  <div class="social-auth">
+    <button class="btn btn-social" data-404>🔵 Google</button>
+    <button class="btn btn-social" data-404>🔷 Microsoft</button>
+  </div>
+  <p class="auth-switch" style="margin-top:20px">Already have an account? <a href="login.html">Sign in</a></p>
+</div>
+
+<input type="hidden" id="signupRole" value="user">
+<script>
+  document.querySelectorAll('input[name="signupRoleR"]').forEach(r=>{
+    r.addEventListener('change',function(){document.getElementById('signupRole').value=this.value;});
+  });
+</script>
+<div id="splash"><img src="logo.png" alt="Stackly" style="height:52px;display:block"><div class="splash-bar-wrap"><div class="splash-bar"></div></div><div class="splash-label">LOADING STACKLY...</div></div>
+<script src="main.js"></script>
+</body>
+</html>
